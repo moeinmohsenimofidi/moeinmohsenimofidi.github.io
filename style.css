@@ -117,7 +117,18 @@ body.past-stage .topnav { transform: none; opacity: 1; visibility: visible; poin
 .profile { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 40px; padding: 34px; background: var(--card);
   border-radius: 22px; box-shadow: 0 30px 60px -30px rgba(60, 45, 20, .25), 0 2px 8px rgba(60, 45, 20, .06); }
 .avatar { display: block; width: 100%; height: auto; aspect-ratio: 26 / 30; object-fit: cover; border-radius: 14px; }
-.pf-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+/* logos under the photo: quick slide-in, lift and a light sweep on hover */
+.pf-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.pf-logos a { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 64px; padding: 8px 10px; border-radius: 12px;
+  background: #fff; border: 1px solid var(--border); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.pf-logos img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
+.pf-logos a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); transform: translateX(-120%); }
+.pf-logos a:hover, .pf-logos a:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 20px -12px rgba(196, 18, 47, .45); outline: none; }
+.pf-logos a:hover::after { transform: translateX(120%); transition: transform .45s ease; }
+.anim .pf-logos a { animation: logo-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.anim .pf-logos a:nth-child(2) { animation-delay: .08s; }
+@keyframes logo-in { from { opacity: 0; transform: translateY(8px) scale(.96); } }
+.pf-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .pill { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 112px; padding: 13px 20px; border-radius: 16px;
   font: 600 14px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; color: #f6e3b0; background: linear-gradient(180deg, #2a2d36, #15171d);
   box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .08); transition: transform .2s, box-shadow .2s; }
@@ -344,7 +355,9 @@ body.paused .stairs *, body.paused .quote { animation-play-state: paused !import
   .brand { display: none; }
   .nav-links { margin-left: 0; }
   .profile { grid-template-columns: 1fr; gap: 22px; padding: 20px; }
-  .pf-side { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: end; }
+  .pf-side { display: grid; grid-template-columns: 120px 1fr; gap: 12px 16px; align-items: end; }
+  .pf-logos { grid-column: 1 / -1; grid-row: 2; margin-top: 0; }
+  .pf-logos a { height: 52px; }
   .pf-btns { margin-top: 0; flex-direction: column; }
   .pill { min-width: 0; padding: 12px 14px; font-size: 13px; }
   h1 { font-size: 30px; }
