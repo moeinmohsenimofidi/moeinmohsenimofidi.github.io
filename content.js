@@ -49,14 +49,6 @@ window.SITE = {
       "I teach seminars and practical courses at Heidelberg University and, before that, at the University of Bayreuth.",
   ],
 
-  // Profile card, under the bio: research topics, each with the papers that belong to it ([short title, url]).
-  focus: [
-    { topic: "context files", papers: [["Context Engineering for AI Agents", "https://doi.org/10.1145/3793302.3793350"], ["Impact of AGENTS.md Files", "https://arxiv.org/abs/2601.20404"]] },
-    { topic: "configuring agentic coding tools", papers: [["Configuring Agentic AI Coding Tools", "https://doi.org/10.1145/3805760.3814887"], ["Dataset of Tool Configurations", "https://doi.org/10.1145/3805760.3814922"]] },
-    { topic: "agent plans and loops", papers: [["Agent Plans", "https://doi.org/10.4230/LIPIcs.ESEM.2026.54"], ["Loop Engineering", "https://arxiv.org/abs/2608.21884"]] },
-    { topic: "trust in AI assistants", papers: [["Rethinking Trust", "https://doi.org/10.1109/TSE.2026.3659804"]] },
-  ],
-
   // News, newest first. Each entry: { date, type, text, url }. type is one of paper, talk, teaching, career
   // (shown as a tag); url is optional. The first 5 entries are shown, the rest behind "show older".
   // Sources: dblp (conference dates), https://empirical-software.engineering/talks/, LinkedIn.

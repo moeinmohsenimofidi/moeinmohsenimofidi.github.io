@@ -120,10 +120,10 @@ body.past-stage .topnav { transform: none; opacity: 1; visibility: visible; poin
 /* logos under the photo: quick slide-in, lift and a light sweep on hover */
 .pf-logos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
 .pf-logos a { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; height: 64px; padding: 8px 10px; border-radius: 12px;
-  background: #fff; border: 1px solid var(--border); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+  background: #fff; transition: transform .18s ease, box-shadow .18s ease; }
 .pf-logos img { width: auto; height: auto; max-width: 100%; max-height: 100%; }
 .pf-logos a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); transform: translateX(-120%); }
-.pf-logos a:hover, .pf-logos a:focus-visible { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 10px 20px -12px rgba(196, 18, 47, .45); outline: none; }
+.pf-logos a:hover, .pf-logos a:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 20px -12px rgba(60, 45, 20, .35); outline: none; }
 .pf-logos a:hover::after { transform: translateX(120%); transition: transform .45s ease; }
 .anim .pf-logos a { animation: logo-in .35s cubic-bezier(.2, .8, .2, 1) both; }
 .anim .pf-logos a:nth-child(2) { animation-delay: .08s; }
@@ -140,10 +140,6 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 .supervisor { color: var(--ink-2); font-size: 14px; }
 .bio { margin-top: 16px; }
 .bio p { margin: 0 0 10px; }
-.focus { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: f; }
-.focus li { counter-increment: f; margin: 4px 0; }
-.focus li::before { content: "(" counter(f) ") "; color: var(--muted); }
-.focus .ft { color: var(--accent-3); font-weight: 600; }
 .contact { display: grid; grid-template-columns: auto 1fr; gap: 2px 14px; margin: 16px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font: 12.5px var(--mono); }
 .contact dt { color: var(--accent); }
 .contact dd { margin: 0; overflow-wrap: anywhere; }
@@ -266,12 +262,7 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 
 /* ---------- footer ---------- */
 .colophon { margin-top: 64px; text-align: center; font-size: 12.5px; color: var(--muted); }
-.for-agents { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; padding: 16px 20px; border-radius: var(--radius);
-  border: 1px solid var(--border); background: var(--card); color: var(--ink-2); text-align: left; }
-.for-agents:hover { text-decoration: none; border-color: var(--accent); }
-.fa-k { font: 600 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text); }
-.fa-v b { color: var(--accent); font-family: var(--mono); }
-.c-copy { margin: 18px 0 4px; }
+.c-copy { margin: 0 0 4px; }
 .colophon dl { display: flex; justify-content: center; flex-wrap: wrap; gap: 3px 8px; margin: 0; }
 .colophon dd { margin: 0; }
 .colophon a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }

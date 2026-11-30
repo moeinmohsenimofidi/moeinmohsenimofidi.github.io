@@ -20,8 +20,7 @@
   $("role").textContent = S.role;
   $("group").innerHTML = `${ext(S.group.url, esc(S.group.name))}<br><span class="supervisor">Supervisor: ${esc(S.group.head)}</span>`;
   $("avatar").src = "logos/photo.jpg";
-  $("bio").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("") + (S.focus?.length ? `<p>My work includes:</p><ol class="focus">${S.focus.map((f) =>
-    `<li><span class="ft">${esc(f.topic)}</span>: ${f.papers.map(([t, u]) => ext(u, esc(t))).join(", ")}</li>`).join("")}</ol>` : "");
+  $("bio").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
   $("pf-btns").innerHTML = `<a class="pill" href="#theses"><span class="dot" aria-hidden="true"></span>THESES</a>` + ext(S.group.url, "SE@UHD").replace("<a ", '<a class="pill" ');
   $("avatar").alt = S.name;
   $("social").innerHTML = Object.entries(S.links).filter(([, u]) => u)
