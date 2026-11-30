@@ -6,52 +6,59 @@
   <title>Moein Mohsenimofidi</title>
   <meta name="description" content="Moein Mohsenimofidi, doctoral researcher in Prof. Sebastian Baltes' software engineering group at Heidelberg University. Research on AI coding agents and context files.">
   <link rel="alternate" type="text/markdown" href="llms.txt" title="Plain-text version for AI agents">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230d1117'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%237ee787'>&gt;_</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23fefbf3'/><text x='6' y='22' font-family='monospace' font-size='16' fill='%23c4122f'>&gt;_</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=73">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="style.css?v=72">
 </head>
-<body class="landing">
+<body>
   <canvas id="bg" class="bg" aria-hidden="true"></canvas>
-  <nav id="topnav" class="topnav" aria-label="Sections"><div class="topnav-in"></div></nav>
-  <div class="shell">
-    <main id="main">
-      <section class="hero">
-        <div class="hero-top">
-          <div class="vcard-wrap">
-            <article id="vcard" class="vcard" aria-label="Business card">
-              <div class="vc-logos">
-                <img class="vc-logo" src="logos/heidelberg.svg" alt="Heidelberg University" width="190" height="100">
-                <img class="vc-logo vc-logo-se" src="logos/se-uhd.png" alt="SE@UHD, Software Engineering Group" width="150" height="61">
-              </div>
-              <div class="vc-top">
-                <div class="ring"><img id="avatar" class="avatar" alt="" width="160" height="160"></div>
-                <div class="who">
-                  <h1 id="name"></h1>
-                  <p id="role" class="role"></p>
-                  <p id="group" class="group"></p>
-                </div>
-              </div>
-              <div class="vc-bottom">
-                <dl id="contact" class="contact mono"></dl>
-                <nav id="social" class="social" aria-label="Profiles"></nav>
-              </div>
-              <div class="vc-stripe" aria-hidden="true"></div>
-            </article>
-          </div>
-        </div>
-        <button id="expand" class="expand" type="button" aria-controls="human" aria-expanded="false">Show full profile<span class="arr" aria-hidden="true">↓</span></button>
-      </section>
 
-      <div id="human" tabindex="-1"></div>
+  <!-- Full-screen opening: coding tools climbing a staircase, from punch cards to agent teams -->
+  <header id="stage" class="stage">
+    <figure class="stairs" aria-labelledby="stairs-cap">
+      <svg id="stairs-svg" viewBox="0 0 1240 560" role="img" aria-labelledby="stairs-t"><title id="stairs-t">Seven steps rising from left to right, each with a coding tool on it: punch cards, a terminal, an IDE, autocomplete, a chat assistant, a coding agent, and a team of agents.</title></svg>
+      <figcaption id="stairs-cap">From punch cards to agent teams: how developers hand work to machines.</figcaption>
+    </figure>
+    <button id="bg-pause" class="pause" type="button" aria-pressed="false">Pause</button>
+    <a class="scroll-cue" href="#profile">scroll <span aria-hidden="true">↓</span></a>
+  </header>
 
-      <footer class="colophon mono">
-        <p class="c-copy">Content © <span id="c-year"></span> <span id="c-name"></span>. All rights reserved.</p>
-        <dl id="colophon"></dl>
-      </footer>
-    </main>
-  </div>
+  <nav id="topnav" class="topnav" aria-label="Sections"><div class="topnav-in"><a class="brand" href="#profile">Moein Mohsenimofidi</a><span class="nav-links"></span></div></nav>
+
+  <main id="main" class="shell">
+    <!-- Profile card: photo and buttons on the left, name and bio on the right -->
+    <section id="profile" class="profile" aria-label="Profile">
+      <div class="pf-side">
+        <img id="avatar" class="avatar" alt="" width="260" height="300">
+        <div class="pf-btns" id="pf-btns"></div>
+      </div>
+      <div class="pf-main">
+        <h1 id="name"></h1>
+        <p id="role" class="role"></p>
+        <p id="group" class="group"></p>
+        <div id="bio" class="bio"></div>
+        <dl id="contact" class="contact"></dl>
+        <nav id="social" class="social" aria-label="Profiles"></nav>
+      </div>
+    </section>
+
+    <div class="logos" aria-label="Affiliations">
+      <img src="logos/heidelberg.svg" alt="Heidelberg University" height="54">
+      <img src="logos/se-uhd.png" alt="SE@UHD, Software Engineering Group" height="40">
+      <img src="logos/bayreuth.svg" alt="University of Bayreuth" height="40">
+      <img src="logos/unibz.svg" alt="Free University of Bozen-Bolzano" height="40">
+    </div>
+
+    <div id="human" tabindex="-1"></div>
+
+    <footer class="colophon">
+      <a class="for-agents" href="llms.txt"><span class="fa-k">For AI and coding agents</span><span class="fa-v">read <b>llms.txt</b>, the plain-text version of this site ↗</span></a>
+      <p class="c-copy">© <span id="c-year"></span> <span id="c-name"></span>. All rights reserved.</p>
+      <dl id="colophon"></dl>
+    </footer>
+  </main>
 
   <div id="palette" class="palette" hidden>
     <div class="pal-box" role="dialog" aria-modal="true" aria-label="Command palette">
@@ -61,11 +68,12 @@
     </div>
   </div>
 
-  <script src="content.js?v=73"></script>
-  <script src="bibtex.js?v=73"></script>
-  <script src="dblp-bibtex.js?v=73"></script>
-  <script src="app.js?v=73"></script>
-  <script src="bg.js?v=73"></script>
+  <script src="content.js?v=72"></script>
+  <script src="bibtex.js?v=72"></script>
+  <script src="dblp-bibtex.js?v=72"></script>
+  <script src="stairs.js?v=72"></script>
+  <script src="app.js?v=72"></script>
+  <script src="bg.js?v=72"></script>
   <script data-goatcounter="https://moeinmohsenimofidi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>

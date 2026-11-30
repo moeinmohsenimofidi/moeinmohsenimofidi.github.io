@@ -20,6 +20,9 @@
   $("role").textContent = S.role;
   $("group").innerHTML = `${ext(S.group.url, esc(S.group.name))}<br><span class="supervisor">Supervisor: ${esc(S.group.head)}</span>`;
   $("avatar").src = "logos/photo.jpg";
+  $("bio").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("") + (S.focus?.length ? `<p>My work includes:</p><ol class="focus">${S.focus.map((f) =>
+    `<li><span class="ft">${esc(f.topic)}</span>: ${f.papers.map(([t, u]) => ext(u, esc(t))).join(", ")}</li>`).join("")}</ol>` : "");
+  $("pf-btns").innerHTML = `<a class="pill" href="#theses"><span class="dot" aria-hidden="true"></span>THESES</a>` + ext(S.group.url, "SE@UHD").replace("<a ", '<a class="pill" ');
   $("avatar").alt = S.name;
   $("social").innerHTML = Object.entries(S.links).filter(([, u]) => u)
     .map(([k, u]) => `<a href="${esc(u)}" ${u.startsWith("mailto:") ? "" : 'target="_blank" rel="noopener"'} aria-label="${LABELS[k]}" title="${LABELS[k]}"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></a>`).join("");
@@ -66,11 +69,11 @@
   const C = S.citations;
   const citationsBox = () => `
     <details class="cites-details">
-      <summary class="mono"><span class="cs-key">// citations</span>
-        <span><b>${C.total}</b> citations · h-index <b>${C.hIndex}</b> · i10 <b>${C.i10}</b></span>
+      <summary><span class="cs-key">Citations</span>
+        <span class="cs-nums"><b>${C.total}</b> citations · h-index <b>${C.hIndex}</b> · i10-index <b>${C.i10}</b></span>
         <span class="cs-hint" aria-hidden="true"></span></summary>
       <div class="cites" aria-label="Citations per year">
-        <div class="term-head mono"><span>$ scholar citations --by-year</span>${ext(S.links.scholar, "Google Scholar ↗")}</div>
+        <div class="term-head"><span>Per year</span>${ext(S.links.scholar, "Google Scholar ↗")}</div>
         <div class="bars mono">${citationRows()}</div>
         ${C.byMonth ? monthChart() : ""}
       </div>
@@ -110,7 +113,7 @@
         <span class="n count" data-to="${n}">${n}</span><span class="mcells" aria-hidden="true">${cells}</span>
         <span class="mo">${label}</span><span class="myr">${c === 0 || d.getMonth() === 0 ? d.getFullYear() : ""}</span></div>`;
     }).join("");
-    return `<div class="term-head mono months-head"><span>$ openalex citations --by-month</span>${ext("https://openalex.org", "OpenAlex ↗")}</div>
+    return `<div class="term-head months-head"><span>Per month, last 12 months</span>${ext("https://openalex.org", "OpenAlex ↗")}</div>
       <div class="months mono" aria-label="Citations per month, last 12 months">${cols}</div>`;
   };
 
@@ -120,12 +123,12 @@
     for (const n of S.authorNames) out = out.replaceAll(esc(n), `<strong>${esc(n)}</strong>`);
     return out;
   };
-  const pubs = (label, list) => !list.length ? "" : `<h3 class="mono">// ${label}</h3>` + list.map((p) => `
+  const pubs = (label, list) => !list.length ? "" : `<h3>${label}</h3>` + list.map((p) => `
     <article class="pub">
-      <span class="venue mono">${esc(p.venue)}${/\d{4}/.test(p.venue) ? "" : " " + p.year}${p.accept ? ` · acceptance rate ${esc(p.accept)}` : ""}</span>
       <div class="title">${ext("https://doi.org/" + p.doi, esc(p.title))}</div>
       <div class="authors">${boldName(p.authors)}</div>
-      <div class="plinks mono">
+      <span class="venue">${esc(p.venue)}${/\d{4}/.test(p.venue) ? "" : " " + p.year}${p.accept ? ` <span class="rate">(acceptance rate ${esc(p.accept)})</span>` : ""}</span>
+      <div class="plinks">
         ${ext("https://doi.org/" + p.doi, "doi")}
         ${p.arxiv ? ext(`https://arxiv.org/pdf/${p.arxiv}`, "pdf") + ext(`https://arxiv.org/abs/${p.arxiv}`, "arXiv") : ""}
         ${(p.extra || []).map(([l, u]) => ext(u, esc(l))).join("")}
@@ -133,74 +136,56 @@
       </div>
       ${BIB[p.doi] ? `<div class="bib" hidden><button class="bib-copy mono">copy</button><pre class="mono">${esc(BIB[p.doi])}</pre><div class="bib-src mono">source: ${DBLP[p.doi] ? ext(DBLP[p.doi].match(/biburl\s*=\s*\{([^}]*)\.bib\}/)[1], "dblp") : ext("https://doi.org/" + p.doi, "doi.org")}</div></div>` : ""}
     </article>`).join("");
-  const entries = (label, list) => !list.length ? "" : `<h3 class="mono">// ${label}</h3>` + list.map((e) => `
-    <div class="entry${e.logo ? " has-logo" : ""}">
-      ${e.logo ? `<img class="entry-logo" src="logos/${esc(e.logo)}.svg" alt="" aria-hidden="true">` : ""}
-      <div><div class="title">${esc(e.title)}</div><div class="sub">${esc(e.org)}${e.note ? " · " + esc(e.note) : ""}</div></div>
-      <div class="side mono">${esc(e.years)}<br>${esc(e.place)}</div>
-    </div>`).join("");
+  const entries = (label, list) => !list.length ? "" : `<h3>${label}</h3><ul class="rows">` + list.map((e) => `
+    <li class="row${e.logo ? " has-logo" : ""}">
+      <span class="when">${esc(e.years)}<small>${esc(e.place)}</small></span>
+      <div class="what">${e.logo ? `<img class="entry-logo" src="logos/${esc(e.logo)}.svg" alt="" aria-hidden="true">` : ""}<div class="title">${esc(e.title)}</div><div class="sub">${esc(e.org)}${e.note ? " · " + esc(e.note) : ""}</div></div>
+    </li>`).join("") + "</ul>";
 
-  // News as a timeline: filter chips by type, a year marker whenever the year changes, the first 5 items shown.
+  // News as dated rows, newest first; the first 5 are shown, the rest behind "show more".
   const NEWS_SHOWN = 5;
-  const newsFeed = () => {
-    const types = [...new Set(S.news.map((n) => n.type).filter(Boolean))];
-    const chips = `<div class="news-filter mono" role="group" aria-label="Filter news">` +
-      [["all", S.news.length], ...types.map((t) => [t, S.news.filter((n) => n.type === t).length])]
-        .map(([t, c], i) => `<button class="chip t-${t}" data-type="${t}" aria-pressed="${i === 0}">${t} <span>${c}</span></button>`).join("") + "</div>";
-    let year = "";
-    const items = S.news.map((n, i) => {
-      const y = n.date.slice(-4), mark = y !== year ? `<li class="yr-mark mono" data-year="${y}">${y}</li>` : "";
-      year = y;
-      return mark + `<li class="item" data-type="${esc(n.type || "")}" data-year="${y}"${i >= NEWS_SHOWN ? " hidden" : ""}>
-        <span class="when mono">${esc(n.date.replace(/ \d{4}$/, ""))}</span>
-        <span class="what">${n.type ? `<span class="tag mono t-${esc(n.type)}">${esc(n.type)}</span>` : ""}${n.url ? ext(n.url, esc(n.text)) : esc(n.text)}</span></li>`;
-    }).join("");
-    const more = S.news.length > NEWS_SHOWN ? `<button id="log-more" class="more mono">show ${S.news.length - NEWS_SHOWN} older</button>` : "";
-    return chips + `<ol class="log">${items}</ol>` + more;
-  };
+  const newsFeed = () => `<ol class="log rows">` + S.news.map((n, i) => `<li class="item row" data-type="${esc(n.type || "")}"${i >= NEWS_SHOWN ? " hidden" : ""}>
+      <span class="when">${esc(n.date)}</span>
+      <span class="what">${n.type ? `<span class="tag t-${esc(n.type)}">${esc(n.type)}</span>` : ""}${n.url ? ext(n.url, esc(n.text)) : esc(n.text)}</span></li>`).join("") + "</ol>" +
+    (S.news.length > NEWS_SHOWN ? `<button id="log-more" class="more">SHOW MORE</button>` : "");
 
   // dblp entries where dblp has the paper, doi.org entries otherwise.
   const DBLP = window.DBLP_BIBTEX || {};
   const BIB = { ...(window.BIBTEX || {}), ...DBLP };
   const T = S.theses;
   const sections = [
-    { id: "about", label: "About", path: "README.md", icon: "M↓", html: S.about.map((p) => `<p>${esc(p)}</p>`).join("") /* + DIAGRAM (hidden for now) */ },
-    { id: "news", label: "News", path: "news/feed.log", icon: "≡", html: !S.news.length
-      ? `<div class="feed-empty mono"><span class="t-prompt">$ tail -f news/feed.log</span><span>no news yet, check back later</span><span class="cursor"></span></div>`
-      : newsFeed() },
-    { id: "publications", label: "Publications", path: "research/publications.bib", icon: "{}", html:
-      pubs("conference papers", S.conference) + pubs("journal articles", S.journal) +
-      pubs("workshop papers", S.workshop) + pubs("book chapters", S.chapters) + pubs("preprints", S.preprints) + citationsBox() +
-      `<aside class="pub-notice" aria-label="Copyright notice"><div class="pn-head mono"><span class="pn-icon" aria-hidden="true">©</span>copyright notice</div><p>The documents available here are provided by their authors for timely, noncommercial dissemination of scholarly work. All copyrights remain with their respective holders. Users must comply with applicable copyright restrictions, and redistribution or reposting requires explicit permission from the copyright holder.</p></aside>` },
-    { id: "teaching", label: "Teaching", path: "teaching/courses.yaml", icon: "Y", html: S.teaching.map((t) => `
-      <div class="course">
-        <div class="semester mono">${esc(t.term)}</div>
-        <div>
+    { id: "news", label: "Recent News", nav: "News", html: S.news.length ? newsFeed() : `<p class="muted">No news yet, check back later.</p>` },
+    { id: "publications", label: "Publications", nav: "Publications", side: `(${ext(S.links.scholar, "Google Scholar")}, ${ext("https://dblp.org/search?q=" + encodeURIComponent(S.authorNames[0]), "dblp")})`, html:
+      pubs("Conference papers", S.conference) + pubs("Journal articles", S.journal) +
+      pubs("Workshop papers", S.workshop) + pubs("Book chapters", S.chapters) + pubs("Preprints", S.preprints) + citationsBox() +
+      `<aside class="pub-notice" aria-label="Copyright notice"><div class="pn-head"><span class="pn-icon" aria-hidden="true">©</span>copyright notice</div><p>The documents available here are provided by their authors for timely, noncommercial dissemination of scholarly work. All copyrights remain with their respective holders. Users must comply with applicable copyright restrictions, and redistribution or reposting requires explicit permission from the copyright holder.</p></aside>` },
+    { id: "teaching", label: "Teaching", nav: "Teaching", html: `<ul class="rows">` + S.teaching.map((t) => `
+      <li class="row">
+        <span class="when">${esc(t.term.replace(/ semester/, ""))}<small>${esc(t.place)}</small></span>
+        <div class="what">
           <div class="title">${esc(t.title)}</div>
-          <div class="sub"><span class="kind mono">${esc(t.kind)}</span>${t.level ? ` · ${esc(t.level)}` : ""} · ${esc(t.place)}</div>
-          <div class="sub">${esc(t.role)}</div>
+          <div class="sub"><span class="kind">${esc(t.kind)}</span>${t.level ? ` · ${esc(t.level)}` : ""} · ${esc(t.role)}</div>
         </div>
-      </div>`).join("") },
-    { id: "experience", label: "Experience", path: "experience.yaml", icon: "Y", html: entries("experience", S.experience) + entries("education", S.education) },
-    { id: "theses", label: "Theses", path: "theses/OPEN_POSITIONS.md", icon: "M↓", badge: "open", html: `
+      </li>`).join("") + "</ul>" },
+    { id: "experience", label: "Experience & Education", nav: "Experience", html: entries("Experience", S.experience) + entries("Education", S.education) },
+    { id: "theses", label: "Open Theses", nav: "Theses", html: `
       <div class="banner"><span class="pulse"></span><strong>Bachelor's and Master's theses</strong><span class="banner-sub">for students at Heidelberg University</span></div>
       <p>${esc(T.intro)}</p>
-      <h3 class="mono">## Before you apply</h3>
-      <ul class="checks mono-list">${T.requirements.map((t) => `<li><span class="box mono">[ ]</span>${esc(t)}</li>`).join("")}</ul>
+      <h3>Before you apply</h3>
+      <ul class="checks">${T.requirements.map((t) => `<li><span class="box">[ ]</span>${esc(t)}</li>`).join("")}</ul>
       <p class="muted">${esc(T.note)}</p>
-      <a class="cta mono" href="${esc(T.guidelines)}" target="_blank" rel="noopener"><span><span class="prompt">$</span> open thesis guidelines</span><span class="go" aria-hidden="true">↗</span></a>` },
+      <a class="pill cta" href="${esc(T.guidelines)}" target="_blank" rel="noopener">THESIS GUIDELINES ↗</a>` },
   ].filter((s) => s.html.trim());
 
   $("human").innerHTML = sections.map((s) => `
-    <section class="file" id="${s.id}">
-      <div class="tab mono"><span class="ic">${s.icon}</span><span class="path-txt">${esc(s.path)}</span>${s.badge ? `<span class="badge">${s.badge}</span>` : ""}</div>
-      <div class="body">${s.html}</div>
+    <section class="blk" id="${s.id}">
+      <h2 class="blk-h">${esc(s.label)}${s.side ? `<span class="side">${s.side}</span>` : ""}</h2>
+      ${s.html}
     </section>`).join("");
 
   // Top bar: one link per section; the link of the section in view is marked.
   const navIn = document.querySelector(".topnav-in");
-  navIn.innerHTML = `<span class="nav-links">` +
-    sections.map((s) => `<a href="#${s.id}">${esc(s.label)}</a>`).join("") + "</span>";
+  navIn.querySelector(".nav-links").innerHTML = sections.map((s) => `<a href="#${s.id}">${esc(s.nav)}</a>`).join("");
   const navLinks = [...navIn.querySelectorAll(".nav-links a")];
   const seen = new Map();
   const markNav = () => {
@@ -247,61 +232,27 @@
     setTimeout(() => (btn.textContent = "copy"), 1500);
   };
   document.querySelectorAll(".bib-copy").forEach((b) => b.addEventListener("click", () => copyText(b, b.nextElementSibling.textContent)));
-  // News: show only one type, or all; year markers without visible items are hidden.
-  const newsLog = document.querySelector(".log");
-  let newsType = "all", newsAll = false;
-  const showNews = () => {
-    let shownCount = 0;
-    newsLog.querySelectorAll(".item").forEach((li) => {
-      const match = newsType === "all" || li.dataset.type === newsType;
-      li.hidden = !match || (newsType === "all" && !newsAll && shownCount >= NEWS_SHOWN);
-      if (match) shownCount++;
-    });
-    newsLog.querySelectorAll(".yr-mark").forEach((m) => {
-      m.hidden = ![...newsLog.querySelectorAll(`.item[data-year="${m.dataset.year}"]`)].some((li) => !li.hidden);
-    });
-    const more = $("log-more");
-    if (more) more.hidden = newsAll || newsType !== "all";
-  };
-  if (newsLog) {
-    showNews();
-    document.querySelectorAll(".news-filter .chip").forEach((c) => c.addEventListener("click", () => {
-      newsType = c.dataset.type;
-      document.querySelectorAll(".news-filter .chip").forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
-      showNews();
-    }));
-    $("log-more")?.addEventListener("click", () => { newsAll = true; showNews(); });
-  }
+  // News: "show more" reveals the older items.
+  $("log-more")?.addEventListener("click", (e) => {
+    document.querySelectorAll(".log .item[hidden]").forEach((li) => (li.hidden = false));
+    e.currentTarget.hidden = true;
+  });
 
-  // ---------- Landing: only the card until "show full profile" is clicked ----------
-  // The card slides from the middle of the screen to the top; the nav bar and sections fade in below it.
-  // Each visit starts at the card, so the browser should not restore an old scroll position.
-  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  const expandBtn = $("expand");
-  function expand(animate = true) {
-    if (!document.body.classList.contains("landing")) return;
-    const hero = document.querySelector(".hero");
-    const before = hero.getBoundingClientRect().top;
-    document.body.classList.remove("landing");
-    expandBtn?.setAttribute("aria-expanded", "true");
-    window.scrollTo({ top: 0, behavior: "instant" });
-    markNav();
-    $("human").focus({ preventScroll: true });
-    if (!animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const after = hero.getBoundingClientRect().top;
-    hero.animate([{ transform: `translateY(${before - after}px)` }, { transform: "none" }],
-      { duration: 650, easing: "cubic-bezier(.2, .8, .2, 1)" });
-    document.body.classList.add("opening");
-    setTimeout(() => document.body.classList.remove("opening"), 1200);
-  }
-  expandBtn?.addEventListener("click", () => expand());
+  // ---------- Opening stage: the top bar appears once it is scrolled past; "Pause" stops the drawings ----------
+  new IntersectionObserver(([en]) => document.body.classList.toggle("past-stage", !en.isIntersecting), { threshold: 0.05 })
+    .observe($("stage"));
+  $("bg-pause").addEventListener("click", (e) => {
+    const paused = document.body.classList.toggle("paused");
+    e.currentTarget.setAttribute("aria-pressed", String(paused));
+    e.currentTarget.textContent = paused ? "Play" : "Pause";
+  });
 
   // ---------- Command palette (⌘K, Ctrl+K or /) ----------
   const allPubs = [...S.conference, ...S.journal, ...S.workshop, ...S.chapters, ...S.preprints];
-  const go = (id) => () => { expand(false); $(id).scrollIntoView({ behavior: "smooth" }); };
+  const go = (id) => () => $(id).scrollIntoView({ behavior: "smooth" });
   const open = (url) => () => window.open(url, "_blank", "noopener");
   const commands = [
-    ...sections.map((s) => ({ label: `open ${s.path}`, hint: "section", run: go(s.id) })),
+    ...sections.map((s) => ({ label: `go to ${s.label}`, hint: "section", run: go(s.id) })),
     { label: "open llms.txt (plain-text version for AI agents)", hint: "link", run: open("llms.txt") },
     { label: "open thesis guidelines", hint: "link", run: open(T.guidelines) },
     { label: "copy email address", hint: "copy", run: () => navigator.clipboard?.writeText(S.contact.find((c) => c.key === "Email").value) },
@@ -344,10 +295,10 @@
   // ---------- Scroll animations (each runs once, when a section first comes into view) ----------
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
     document.body.classList.add("anim");
-    const files = [...document.querySelectorAll("#human .file")];
+    const files = [...document.querySelectorAll("#human .blk")];
 
     // Entries inside a section appear one after another.
-    files.forEach((sec) => sec.querySelectorAll(".pub, .course, .entry, .checks li, .log li, .body > h3, .banner, .cta, .feed-empty")
+    files.forEach((sec) => sec.querySelectorAll(".pub, .row, .checks li, h3, .banner, .cta")
       .forEach((el, i) => { el.classList.add("rise"); el.style.setProperty("--i", Math.min(i, 12)); }));
 
     // README diagram builds up: input files, the dots, arrows, agent, code, then the problems.
@@ -363,22 +314,12 @@
       });
     }
 
-    // The file name in each tab header types itself out.
-    const tabs = files.map((sec) => { const t = sec.querySelector(".path-txt"); t.dataset.full = t.textContent; t.textContent = ""; return t; });
-    const typeTab = (t) => {
-      let i = 0;
-      t.classList.add("typing");
-      const tick = () => { t.textContent = t.dataset.full.slice(0, ++i); i < t.dataset.full.length ? setTimeout(tick, 28) : t.classList.remove("typing"); };
-      tick();
-    };
-
     const io = new IntersectionObserver((items) => {
       for (const it of items) {
         if (!it.isIntersecting) continue;
         const sec = it.target;
         io.unobserve(sec);
         sec.classList.add("in");
-        typeTab(tabs[files.indexOf(sec)]);
         // Thesis checklist ticks itself off.
         sec.querySelectorAll(".checks .box").forEach((b, i) => setTimeout(() => { b.textContent = "[✓]"; b.classList.add("done"); }, 900 + i * 380));
       }
@@ -398,20 +339,6 @@
     dg.addEventListener("pointerleave", () => { dg.style.removeProperty("--dx"); dg.style.removeProperty("--dy"); });
   }
 
-  // ---------- Business card: tilts slightly toward the pointer ----------
-  const card = $("vcard");
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && window.matchMedia("(hover: hover)").matches) {
-    card.addEventListener("pointermove", (e) => {
-      const b = card.getBoundingClientRect();
-      const x = (e.clientX - b.left) / b.width - 0.5, y = (e.clientY - b.top) / b.height - 0.5;
-      card.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
-      card.style.setProperty("--gx", `${((x + 0.5) * 100).toFixed(0)}%`);
-      card.style.setProperty("--gy", `${((y + 0.5) * 100).toFixed(0)}%`);
-    });
-    card.addEventListener("pointerleave", () => { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); });
-  }
-
   // Sections are rendered by this script, so jump to a #hash link after rendering.
-  if (location.hash && document.querySelector(location.hash)) { expand(false); document.querySelector(location.hash).scrollIntoView(); }
+  if (location.hash && document.querySelector(location.hash)) document.querySelector(location.hash).scrollIntoView();
 })();

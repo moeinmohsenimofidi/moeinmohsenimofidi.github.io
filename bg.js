@@ -340,7 +340,8 @@
     const dt = Math.min(0.05, (t - last) / 1000 || 0);
     last = t;
     ctx.clearRect(0, 0, W, H);
-    for (const sc of scenes) { if (!still) update(sc, dt); drawScene(sc); }
+    const paused = document.body.classList.contains("paused"); // the "Pause" button on the opening stage
+    for (const sc of scenes) { if (!still && !paused) update(sc, dt); drawScene(sc); }
     ctx.globalAlpha = 1; ctx.textAlign = "left";
     if (!still) requestAnimationFrame(draw);
   };
