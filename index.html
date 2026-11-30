@@ -19,8 +19,15 @@
   <header id="stage" class="stage">
     <figure class="stairs" aria-labelledby="stairs-cap">
       <svg id="stairs-svg" viewBox="0 0 1240 560" role="img" aria-labelledby="stairs-t"><title id="stairs-t">Seven steps rising from left to right, each with a coding tool on it: punch cards, a terminal, an IDE, autocomplete, a chat assistant, a coding agent, and a team of agents.</title></svg>
-      <figcaption id="stairs-cap">From punch cards to agent teams: how developers hand work to machines.</figcaption>
+      <figcaption id="stairs-cap">
+        <span class="sr-only">From punch cards to agent teams: how developers hand work to machines.</span>
+        <span id="stairs-now" class="stairs-now" aria-live="off"></span>
+      </figcaption>
     </figure>
+    <blockquote class="quote">
+      <p>“…now we have gigantic computers, programming had become an equally gigantic problem.”</p>
+      <footer>Edsger W. Dijkstra, <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html" target="_blank" rel="noopener"><cite>The Humble Programmer</cite></a>, ACM Turing Award Lecture, 1972</footer>
+    </blockquote>
     <button id="bg-pause" class="pause" type="button" aria-pressed="false">Pause</button>
     <a class="scroll-cue" href="#profile">scroll <span aria-hidden="true">↓</span></a>
   </header>

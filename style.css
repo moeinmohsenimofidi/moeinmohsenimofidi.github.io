@@ -28,14 +28,20 @@ a:hover { text-decoration: underline; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* live agent-session background (bg.js), behind everything */
-.bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .6; transition: opacity 1s ease; }
+.bg { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; opacity: .38; transition: opacity 1s ease; }
 body.past-stage .bg { opacity: .22; }
 
 /* ---------- opening stage ---------- */
-.stage { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 40px 24px 70px; }
-.stairs { margin: 0; width: min(1180px, 100%); text-align: center; }
-.stairs svg { display: block; width: 100%; height: auto; overflow: visible; }
-.stairs figcaption { margin-top: 8px; font: italic 16px/1.4 var(--serif); color: var(--ink-2); }
+.stage { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 40px 24px 70px; }
+.stairs { margin: 0; width: min(1180px, 100%); text-align: center; perspective: 1400px; }
+.stairs svg { display: block; width: 100%; height: auto; overflow: visible; transform: rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)); transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.stairs-now { display: inline-block; min-height: 1.5em; font: 14px/1.5 var(--mono); color: var(--ink-2); }
+.stairs-now b { color: var(--accent); }
+.quote { margin: 6px auto 0; max-width: 720px; text-align: center; }
+.quote p { margin: 0; font: italic 24px/1.4 var(--serif); color: var(--text); }
+.quote footer { margin-top: 8px; font-size: 13px; color: var(--muted); }
+.quote footer a { color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.quote footer a:hover { color: var(--accent); }
 .stairs svg * { stroke-linecap: round; stroke-linejoin: round; }
 .stairs .fig * { stroke: var(--text); stroke-width: 2; fill: none; }
 .stairs .fig .f { fill: #fff; }
@@ -60,15 +66,29 @@ body.past-stage .bg { opacity: .22; }
 .stairs .fig .bubble.you { fill: var(--accent-soft); }
 .stairs .fig .tab-key text { fill: var(--text); stroke: none; font: 600 11px Inter, sans-serif; }
 .stairs .fig .doc-t { fill: var(--accent); stroke: none; font: 600 8.5px var(--mono); }
-.stairs .fig .link { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 5; }
+.stairs .fig .link, .stairs .fig .read { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 5; }
+.stairs .fig .dots circle { fill: var(--muted); stroke: none; }
 .stairs .fig .flame { fill: var(--accent-3); stroke: var(--accent); stroke-width: 1.2; }
 .stairs .slab-top { fill: #fff; stroke: #cfc5b1; stroke-width: 1.2; }
 .stairs .slab-front { fill: #efe8da; stroke: #cfc5b1; stroke-width: 1.2; }
 .stairs .shadow { fill: rgba(60, 45, 20, .08); }
 .stairs .cap { font: 600 14px Inter, sans-serif; fill: var(--text); }
 .stairs .cap-y { font: 11px var(--mono); fill: var(--muted); }
-.stairs .step { transition: transform .3s cubic-bezier(.2, .8, .2, 1); transform-box: fill-box; }
-.stairs .step:hover { transform: translateY(-6px); }
+.stairs .step { cursor: pointer; outline: none; }
+.stairs .lift { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+.stairs .step.on .lift { transform: translateY(-10px); }
+.stairs .halo { fill: url(#st-halo); opacity: 0; transition: opacity .5s ease; }
+.stairs .step.on .halo { opacity: 1; }
+.stairs .step.on .slab-top { stroke: var(--accent); }
+.stairs .step.past .slab-front { fill: #f3e3c4; }
+.stairs .cap, .stairs .cap-y { transition: fill .3s; }
+.stairs .step.on .cap { fill: var(--accent); }
+.stairs .step:focus-visible .slab-top { stroke: var(--accent); stroke-width: 2.5; }
+.stairs .track { fill: none; stroke: #d9cfbb; stroke-width: 1.6; stroke-dasharray: 2 7; }
+.stairs .track-lit { fill: none; stroke: var(--accent-3); stroke-width: 2; opacity: .7; }
+.stairs .spark-run .head { fill: var(--accent); }
+.stairs .spark-run .trail { fill: #e8a33d; opacity: .9; }
+.stairs .spark-run { transition: opacity .4s; }
 .pause { position: absolute; right: 18px; bottom: 18px; font: 600 11px var(--display); letter-spacing: .08em; padding: 7px 14px; border-radius: 999px;
   border: 1px solid var(--border); background: rgba(255, 255, 255, .7); color: var(--ink-2); cursor: pointer; }
 .pause:hover { color: var(--text); border-color: var(--muted); }
@@ -260,7 +280,29 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 /* ---------- motion (body.anim is set only without reduced motion) ---------- */
 .anim .stairs .step { animation: step-in .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.2s + var(--i) * .16s); }
 @keyframes step-in { from { opacity: 0; transform: translateY(24px); } }
-.anim .stairs figcaption { animation: fade-in 1s 1.5s both; }
+.anim .stairs figcaption, .anim .quote { animation: fade-in 1.2s 1.6s both; }
+.anim .stairs .holes rect { animation: punch 7s step-end infinite; animation-delay: calc(var(--h) * 120ms); }
+@keyframes punch { 0% { opacity: 0; } 4% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; } }
+.anim .stairs .tty text { animation: type 6s steps(1) infinite; animation-delay: calc(var(--l) * .9s); }
+@keyframes type { 0% { opacity: 0; } 8% { opacity: 1; } 90% { opacity: 1; } 100% { opacity: 0; } }
+.anim .stairs .scan { fill: rgba(243, 213, 138, .12); stroke: none; animation: scan 3.2s linear infinite; }
+@keyframes scan { from { transform: translateY(0); } to { transform: translateY(60px); } }
+.anim .stairs .typing .ln { transform-box: fill-box; transform-origin: left; animation: grow 6s ease-out infinite; animation-delay: calc(var(--l) * .35s); }
+@keyframes grow { 0% { transform: scaleX(0); } 12% { transform: scaleX(1); } 88% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+.anim .stairs .ghost { animation: accept 4s ease-in-out infinite; }
+@keyframes accept { 0%, 45% { fill: #c9c1b2; } 55%, 85% { fill: var(--text); } 100% { fill: #c9c1b2; } }
+.anim .stairs .tab-key { animation: press 4s ease-in-out infinite; }
+@keyframes press { 0%, 44%, 56%, 100% { transform: none; } 50% { transform: translateY(3px); } }
+.anim .stairs .msg { animation: msg 5s ease-out infinite; animation-delay: calc(var(--m) * 1.2s); }
+@keyframes msg { 0% { opacity: 0; transform: translateY(6px); } 10%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.anim .stairs .dots circle { fill: var(--muted); stroke: none; animation: blink 1s steps(1) infinite; }
+.anim .stairs .dots circle:nth-child(2) { animation-delay: .33s; }
+.anim .stairs .dots circle:nth-child(3) { animation-delay: .66s; }
+.anim .stairs .doc { animation: docbob 3s ease-in-out infinite; }
+@keyframes docbob { 50% { transform: translate(-3px, -4px) rotate(-3deg); } }
+.anim .stairs .read { animation: dash 1s linear infinite; }
+.anim .stairs .antenna { animation: ping 1.6s ease-in-out infinite; }
+@keyframes ping { 50% { fill: #e8a33d; } }
 @keyframes fade-in { from { opacity: 0; } }
 .anim .stairs .cursor { animation: blink 1s steps(1) infinite; }
 .anim .stairs .ghost { animation: ghost 2.4s ease-in-out infinite; }
@@ -276,7 +318,7 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 @keyframes flicker { 50% { transform: scaleY(.75); } }
 @keyframes dash { to { stroke-dashoffset: -16; } }
 @keyframes twinkle { 50% { transform: scale(.6) rotate(45deg); opacity: .6; } }
-body.paused .stairs * { animation-play-state: paused !important; }
+body.paused .stairs *, body.paused .quote { animation-play-state: paused !important; }
 .anim #human .blk { opacity: 0; transform: translateY(22px); transition: opacity .6s ease, transform .7s cubic-bezier(.2, .8, .2, 1); }
 .anim #human .blk.in { opacity: 1; transform: none; }
 .anim .rise { opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(150ms + var(--i) * 60ms); }
@@ -292,7 +334,10 @@ body.paused .stairs * { animation-play-state: paused !important; }
 /* ---------- small screens ---------- */
 @media (max-width: 760px) {
   .stage { min-height: auto; padding: 56px 8px 72px; }
-  .stairs figcaption { font-size: 14px; padding: 0 12px; }
+  .stairs figcaption { padding: 0 12px; }
+  .stairs-now { font-size: 12px; }
+  .quote { padding: 0 16px; }
+  .quote p { font-size: 18px; }
   .shell { padding: 16px 16px 32px; }
   .topnav-in { padding: 8px 16px; }
   .brand { display: none; }
