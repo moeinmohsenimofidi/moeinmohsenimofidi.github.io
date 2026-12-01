@@ -73,67 +73,61 @@
         <path class="flame" d="M-9 -2 q4 16 4 22 q-4 -6 -8 0 q0 -10 4 -22z M9 -2 q4 16 4 22 q-4 -6 -8 0 q0 -10 4 -22z"/></g></g>` },
   ];
 
-  const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46;
+  const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46, VW = 1240, VH = 560;
   const pos = (i) => ({ x: X0 + i * STEP_X, y: Y0 - i * RISE });
-  // each step is a solid block standing on the floor: a top face, a front face down to the floor,
-  // and the right side face, seen from slightly above and to the right
-  const HW = 63, DX = 18, DY = -12, BASE = Y0 + 46;
-  const slab = (x, y) => {
-    const t = y + 4; // front edge of the top face
-    return `
-    <path class="shadow" d="M${x - HW - 6} ${BASE} h${2 * HW + 6} l${DX + 30} ${-DY + 4} h${-2 * HW - 10}z"/>
-    <ellipse class="halo" cx="${x + 6}" cy="${y - 40}" rx="92" ry="92"/>
-    <path class="slab-side" d="M${x + HW} ${t} l${DX} ${DY} V${BASE + DY} l${-DX} ${-DY}z"/>
-    <path class="slab-front" d="M${x - HW} ${t} h${2 * HW} V${BASE} h${-2 * HW}z"/>
-    <path class="slab-tint" d="M${x - HW} ${t} h${2 * HW} V${BASE} h${-2 * HW}z"/>
-    <path class="slab-top" d="M${x - HW} ${t} h${2 * HW} l${DX} ${DY} h${-2 * HW}z"/>
-    <path class="slab-edge" d="M${x - HW + 1} ${t + 1} h${2 * HW - 2}"/>`;
-  };
 
-  // the dotted path the spark climbs: along the front edge of each step's top, curving up to the next one
+  // the dotted path the spark climbs: just under each item, curving up to the next one
   const P = FIGS.map((_, i) => pos(i));
-  const trackD = `M${P[0].x - 56} ${P[0].y + 1} ` + P.map((p, i) => {
+  const trackD = `M${P[0].x - 70} ${P[0].y + 14} ` + P.map((p, i) => {
     const q = P[i + 1];
-    return `L${p.x + 52} ${p.y + 1}` + (q ? ` C${p.x + 92} ${p.y + 1}, ${q.x - 92} ${q.y + 1}, ${q.x - 52} ${q.y + 1}` : ` L${p.x + 74} ${p.y + 1}`);
+    return `L${p.x + 50} ${p.y + 14}` + (q ? ` C${p.x + 95} ${p.y + 14}, ${q.x - 95} ${q.y + 14}, ${q.x - 50} ${q.y + 14}` : ` L${p.x + 80} ${p.y + 14}`);
   }).join(" ");
 
   svg.insertAdjacentHTML("beforeend", `
     <defs>
-      <radialGradient id="st-halo"><stop offset="0" stop-color="#e8a33d" stop-opacity=".28"/><stop offset=".6" stop-color="#c4122f" stop-opacity=".06"/><stop offset="1" stop-color="#c4122f" stop-opacity="0"/></radialGradient>
+      <radialGradient id="st-halo"><stop offset="0" stop-color="#e8a33d" stop-opacity=".3"/><stop offset=".6" stop-color="#c4122f" stop-opacity=".06"/><stop offset="1" stop-color="#c4122f" stop-opacity="0"/></radialGradient>
       <pattern id="st-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.1" fill="#d9cfbb"/></pattern>
       <radialGradient id="st-fade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="st-mask"><rect x="-200" y="-100" width="1640" height="760" fill="url(#st-fade)"/></mask>
       <filter id="st-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-      <linearGradient id="st-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4ede0"/></linearGradient>
-      <linearGradient id="st-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe2"/><stop offset="1" stop-color="#e2d4b9"/></linearGradient>
-      <linearGradient id="st-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbcbab"/><stop offset="1" stop-color="#c3ae86"/></linearGradient>
-      <linearGradient id="st-shadow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c2d14" stop-opacity=".14"/><stop offset="1" stop-color="#3c2d14" stop-opacity="0"/></linearGradient>
     </defs>
     <rect class="grid" x="-200" y="-100" width="1640" height="760" fill="url(#st-dots)" mask="url(#st-mask)"/>
-    ${FIGS.map((f, i) => {
-      const { x, y } = pos(i);
-      return `<g class="step" style="--i:${i}" data-i="${i}" tabindex="0" role="button" aria-label="${f.label}, ${f.year}: ${f.what}">
-        ${slab(x, y)}
-        <text class="cap" x="${x}" y="${y + 26}" text-anchor="middle">${f.label}</text>
-        <text class="cap-y" x="${x}" y="${y + 40}" text-anchor="middle">${f.year}</text>
-        <g class="fig" transform="translate(${x + 8} ${y + f.dy - 4})"><g class="lift">${f.draw}</g></g>
-      </g>`;
-    }).join("")}
+    ${P.map((p, i) => `<ellipse class="halo" data-i="${i}" cx="${p.x}" cy="${p.y - 80}" rx="105" ry="105"/>`).join("")}
     <path class="track" d="${trackD}"/>
     <path id="st-track" class="track-lit" d="${trackD}"/>
     <g class="spark-run"><circle class="trail" r="9" filter="url(#st-glow)"/><circle class="head" r="4"/></g>`);
 
-  const steps = [...svg.querySelectorAll(".step")];
+  // Each item is real 3D: the drawing is stacked several times, each copy a few pixels further back
+  // and darker, so turning the item shows its thickness. Items sit over the drawing above at the
+  // same coordinates, and CSS turns them with perspective.
+  const box = document.createElement("div");
+  box.className = "st-box";
+  svg.replaceWith(box);
+  box.append(svg);
+  const DEPTH = 7, VB = "-95 -225 190 235", BW = 228, BH = 340; // item box in drawing units; the drawing fills its upper part
+  const layer = (f, cls, k = 0) => `<svg class="layer ${cls}" style="--k:${k}" viewBox="${VB}" aria-hidden="true"><g class="fig" transform="translate(0 ${f.dy})">${f.draw}</g></svg>`;
+  box.insertAdjacentHTML("beforeend", `<div class="st-items">${FIGS.map((f, i) => {
+    const { x, y } = pos(i);
+    return `<div class="item" style="--i:${i};left:${((x - BW / 2) / VW) * 100}%;top:${((y - BH + 73) / VH) * 100}%;width:${(BW / VW) * 100}%;height:${(BH / VH) * 100}%"
+      data-i="${i}" tabindex="0" role="button" aria-label="${f.label}, ${f.year}: ${f.what}">
+      <div class="item-shadow"></div>
+      <div class="item-3d">${Array.from({ length: DEPTH }, (_, k) => layer(f, "depth", DEPTH - k)).join("")}${layer(f, "face")}</div>
+      <div class="item-cap"><b>${f.label}</b><span>${f.year}</span></div>
+    </div>`;
+  }).join("")}</div>`);
+
+  const steps = [...box.querySelectorAll(".item")], halos = [...svg.querySelectorAll(".halo")];
   const now = document.getElementById("stairs-now");
   let active = -1;
   const select = (i) => {
     if (i === active) return;
     active = i;
     steps.forEach((s, k) => { s.classList.toggle("on", k === i); s.classList.toggle("past", k < i); });
+    halos.forEach((h, k) => h.classList.toggle("on", k === i));
     if (now && i >= 0) now.innerHTML = `<b>${FIGS[i].year}</b> · ${FIGS[i].label}: ${FIGS[i].what}`;
   };
 
-  // the spark climbs the track; the step nearest to it is selected
+  // the spark climbs the track; the item nearest to it is selected
   const track = document.getElementById("st-track"), run = svg.querySelector(".spark-run");
   const len = track.getTotalLength();
   const stops = P.map((p) => {
@@ -156,23 +150,24 @@
   };
   track.style.strokeDasharray = String(len);
 
+  // hover: the item turns toward the pointer and comes forward; click: it spins once
+  const canTilt = !still && matchMedia("(hover: hover)").matches;
   steps.forEach((st, i) => {
-    st.addEventListener("pointerenter", () => { hover = i; select(i); });
-    st.addEventListener("pointerleave", () => { hover = -1; });
+    st.addEventListener("pointerenter", () => { hover = i; select(i); st.classList.add("hot"); });
+    st.addEventListener("pointerleave", () => { hover = -1; st.classList.remove("hot"); st.style.removeProperty("--rx"); st.style.removeProperty("--ry"); });
     st.addEventListener("focus", () => { hover = i; select(i); });
     st.addEventListener("blur", () => { hover = -1; });
-  });
-
-  // the whole staircase leans a little toward the pointer
-  const fig = svg.closest(".stairs");
-  if (!still && matchMedia("(hover: hover)").matches) {
-    fig.addEventListener("pointermove", (e) => {
-      const b = fig.getBoundingClientRect();
-      fig.style.setProperty("--tx", `${(((e.clientY - b.top) / b.height - 0.5) * -6).toFixed(2)}deg`);
-      fig.style.setProperty("--ty", `${(((e.clientX - b.left) / b.width - 0.5) * 8).toFixed(2)}deg`);
+    if (canTilt) st.addEventListener("pointermove", (e) => {
+      const b = st.getBoundingClientRect();
+      st.style.setProperty("--ry", `${(((e.clientX - b.left) / b.width - 0.5) * 50).toFixed(1)}deg`);
+      st.style.setProperty("--rx", `${(((e.clientY - b.top) / b.height - 0.5) * -34).toFixed(1)}deg`);
     });
-    fig.addEventListener("pointerleave", () => { fig.style.removeProperty("--tx"); fig.style.removeProperty("--ty"); });
-  }
+    if (!still) st.addEventListener("click", () => {
+      st.classList.remove("spin"); void st.offsetWidth; st.classList.add("spin");
+    });
+    st.addEventListener("animationend", (e) => { if (e.animationName === "spin-y") st.classList.remove("spin"); });
+    st.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !still) { e.preventDefault(); st.click(); } });
+  });
 
   if (still) { run.style.display = "none"; track.style.strokeDashoffset = "0"; select(FIGS.length - 1); }
   else requestAnimationFrame(frame);
