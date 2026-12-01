@@ -69,18 +69,22 @@ body.past-stage .bg { opacity: .22; }
 .stairs .fig .link, .stairs .fig .read { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 5; }
 .stairs .fig .dots circle { fill: var(--muted); stroke: none; }
 .stairs .fig .flame { fill: var(--accent-3); stroke: var(--accent); stroke-width: 1.2; }
-.stairs .slab-top { fill: #fff; stroke: #cfc5b1; stroke-width: 1.2; }
-.stairs .slab-front { fill: #efe8da; stroke: #cfc5b1; stroke-width: 1.2; }
-.stairs .shadow { fill: rgba(60, 45, 20, .08); }
-.stairs .cap { font: 600 14px Inter, sans-serif; fill: var(--text); }
-.stairs .cap-y { font: 11px var(--mono); fill: var(--muted); }
+.stairs .slab-top { fill: url(#st-top); stroke: #cbbd9f; stroke-width: 1; transition: stroke .3s; }
+.stairs .slab-front { fill: url(#st-front); stroke: #cbbd9f; stroke-width: 1; }
+.stairs .slab-side { fill: url(#st-side); stroke: #bba878; stroke-width: 1; }
+.stairs .slab-tint { fill: var(--accent-3); opacity: 0; transition: opacity .5s; }
+.stairs .slab-edge { stroke: #fff; stroke-width: 1.5; fill: none; }
+.stairs .shadow { fill: url(#st-shadow); }
+.stairs .cap { font: 600 13px Inter, sans-serif; fill: var(--text); }
+.stairs .cap-y { font: 10.5px var(--mono); fill: var(--ink-2); }
 .stairs .step { cursor: pointer; outline: none; }
 .stairs .lift { transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .stairs .step.on .lift { transform: translateY(-10px); }
 .stairs .halo { fill: url(#st-halo); opacity: 0; transition: opacity .5s ease; }
 .stairs .step.on .halo { opacity: 1; }
 .stairs .step.on .slab-top { stroke: var(--accent); }
-.stairs .step.past .slab-front { fill: #f3e3c4; }
+.stairs .step.past .slab-tint { opacity: .1; }
+.stairs .step.on .slab-tint { opacity: .16; }
 .stairs .cap, .stairs .cap-y { transition: fill .3s; }
 .stairs .step.on .cap { fill: var(--accent); }
 .stairs .step:focus-visible .slab-top { stroke: var(--accent); stroke-width: 2.5; }

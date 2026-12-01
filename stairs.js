@@ -75,17 +75,26 @@
 
   const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46;
   const pos = (i) => ({ x: X0 + i * STEP_X, y: Y0 - i * RISE });
-  const slab = (x, y) => `
-    <ellipse class="shadow" cx="${x + 6}" cy="${y + 20}" rx="70" ry="7"/>
-    <ellipse class="halo" cx="${x}" cy="${y - 40}" rx="92" ry="92"/>
-    <path class="slab-front" d="M${x - 58} ${y + 6} h126 v12 h-126z"/>
-    <path class="slab-top" d="M${x - 70} ${y - 6} h126 l12 12 h-126z"/>`;
+  // each step is a solid block standing on the floor: a top face, a front face down to the floor,
+  // and the right side face, seen from slightly above and to the right
+  const HW = 63, DX = 18, DY = -12, BASE = Y0 + 46;
+  const slab = (x, y) => {
+    const t = y + 4; // front edge of the top face
+    return `
+    <path class="shadow" d="M${x - HW - 6} ${BASE} h${2 * HW + 6} l${DX + 30} ${-DY + 4} h${-2 * HW - 10}z"/>
+    <ellipse class="halo" cx="${x + 6}" cy="${y - 40}" rx="92" ry="92"/>
+    <path class="slab-side" d="M${x + HW} ${t} l${DX} ${DY} V${BASE + DY} l${-DX} ${-DY}z"/>
+    <path class="slab-front" d="M${x - HW} ${t} h${2 * HW} V${BASE} h${-2 * HW}z"/>
+    <path class="slab-tint" d="M${x - HW} ${t} h${2 * HW} V${BASE} h${-2 * HW}z"/>
+    <path class="slab-top" d="M${x - HW} ${t} h${2 * HW} l${DX} ${DY} h${-2 * HW}z"/>
+    <path class="slab-edge" d="M${x - HW + 1} ${t + 1} h${2 * HW - 2}"/>`;
+  };
 
-  // the dotted path the spark climbs: in front of each step, curving up to the next one
+  // the dotted path the spark climbs: along the front edge of each step's top, curving up to the next one
   const P = FIGS.map((_, i) => pos(i));
-  const trackD = `M${P[0].x - 90} ${P[0].y + 30} ` + P.map((p, i) => {
+  const trackD = `M${P[0].x - 56} ${P[0].y + 1} ` + P.map((p, i) => {
     const q = P[i + 1];
-    return `L${p.x + 40} ${p.y + 30}` + (q ? ` C${p.x + 90} ${p.y + 30}, ${q.x - 90} ${q.y + 30}, ${q.x - 40} ${q.y + 30}` : ` L${p.x + 110} ${p.y + 30}`);
+    return `L${p.x + 52} ${p.y + 1}` + (q ? ` C${p.x + 92} ${p.y + 1}, ${q.x - 92} ${q.y + 1}, ${q.x - 52} ${q.y + 1}` : ` L${p.x + 74} ${p.y + 1}`);
   }).join(" ");
 
   svg.insertAdjacentHTML("beforeend", `
@@ -95,19 +104,23 @@
       <radialGradient id="st-fade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="st-mask"><rect x="-200" y="-100" width="1640" height="760" fill="url(#st-fade)"/></mask>
       <filter id="st-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+      <linearGradient id="st-top" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4ede0"/></linearGradient>
+      <linearGradient id="st-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe2"/><stop offset="1" stop-color="#e2d4b9"/></linearGradient>
+      <linearGradient id="st-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbcbab"/><stop offset="1" stop-color="#c3ae86"/></linearGradient>
+      <linearGradient id="st-shadow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3c2d14" stop-opacity=".14"/><stop offset="1" stop-color="#3c2d14" stop-opacity="0"/></linearGradient>
     </defs>
     <rect class="grid" x="-200" y="-100" width="1640" height="760" fill="url(#st-dots)" mask="url(#st-mask)"/>
-    <path class="track" d="${trackD}"/>
-    <path id="st-track" class="track-lit" d="${trackD}"/>
     ${FIGS.map((f, i) => {
       const { x, y } = pos(i);
       return `<g class="step" style="--i:${i}" data-i="${i}" tabindex="0" role="button" aria-label="${f.label}, ${f.year}: ${f.what}">
         ${slab(x, y)}
-        <g class="fig" transform="translate(${x} ${y + f.dy - 2})"><g class="lift">${f.draw}</g></g>
-        <text class="cap" x="${x}" y="${y + 52}" text-anchor="middle">${f.label}</text>
-        <text class="cap-y" x="${x}" y="${y + 68}" text-anchor="middle">${f.year}</text>
+        <text class="cap" x="${x}" y="${y + 26}" text-anchor="middle">${f.label}</text>
+        <text class="cap-y" x="${x}" y="${y + 40}" text-anchor="middle">${f.year}</text>
+        <g class="fig" transform="translate(${x + 8} ${y + f.dy - 4})"><g class="lift">${f.draw}</g></g>
       </g>`;
     }).join("")}
+    <path class="track" d="${trackD}"/>
+    <path id="st-track" class="track-lit" d="${trackD}"/>
     <g class="spark-run"><circle class="trail" r="9" filter="url(#st-glow)"/><circle class="head" r="4"/></g>`);
 
   const steps = [...svg.querySelectorAll(".step")];
@@ -128,7 +141,7 @@
     for (let s = 0; s <= len; s += 4) { const q = track.getPointAtLength(s); const d = Math.abs(q.x - p.x); if (d < bd) { bd = d; best = s; } }
     return best;
   });
-  const CLIMB = 11000, REST = 2200; // ms for the whole climb, pause at the top
+  const CLIMB = 7500, REST = 1800; // ms for the whole climb, pause at the top
   let t0 = performance.now(), hover = -1, last = performance.now();
   const frame = (t) => {
     if (document.body.classList.contains("paused") || hover >= 0) t0 += t - last; // hold the spark where it is
