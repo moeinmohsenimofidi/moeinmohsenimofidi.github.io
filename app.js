@@ -10,9 +10,10 @@
     group: '<path d="M12 2 1 7l11 5 9-4.1V15h2V7L12 2zM5 13.2V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-3.8l-7 3.2-7-3.2z"/>',
     scholar: '<path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.8 3.9A9 9 0 0 1 12 10a9 9 0 0 1 7.2 3.4L24 9.5 12 0z"/>',
     orcid: '<path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zM8.1 17.5H6.6V7.1h1.5v10.4zM7.4 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm10.4 6.3c0 3-1.9 5.2-5.3 5.2H9.6V7.1h2.9c3.5 0 5.3 2.3 5.3 5.2zm-1.6 0c0-2-1.2-3.8-4-3.8h-1.2v7.6h1.2c2.8 0 4-2 4-3.8z"/>',
+    dblp: '<text x="12" y="16.2" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="800" letter-spacing="-.8">dblp</text>',
     email: '<path d="M2 4h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm10 8.5L2.5 6.5v1.8l9.5 6 9.5-6V6.5L12 12.5z"/>',
   };
-  const LABELS = { github: "GitHub", linkedin: "LinkedIn", group: "SE@UHD group page", scholar: "Google Scholar", orcid: "ORCID", email: "Email" };
+  const LABELS = { github: "GitHub", linkedin: "LinkedIn", group: "SE@UHD group page", scholar: "Google Scholar", dblp: "dblp", orcid: "ORCID", email: "Email" };
 
   // ---------- Header / hero ----------
   document.title = S.name;
@@ -154,7 +155,7 @@
   const T = S.theses;
   const sections = [
     { id: "news", label: "Recent News", nav: "News", html: S.news.length ? newsFeed() : `<p class="muted">No news yet, check back later.</p>` },
-    { id: "publications", label: "Publications", nav: "Publications", side: `(${ext(S.links.scholar, "Google Scholar")}, ${ext("https://dblp.org/search?q=" + encodeURIComponent(S.authorNames[0]), "dblp")})`, html:
+    { id: "publications", label: "Publications", nav: "Publications", side: `(${ext(S.links.scholar, "Google Scholar")}, ${ext(S.links.dblp, "dblp")})`, html:
       pubs("Conference papers", S.conference) + pubs("Journal articles", S.journal) +
       pubs("Workshop papers", S.workshop) + pubs("Book chapters", S.chapters) + pubs("Preprints", S.preprints) + citationsBox() +
       `<aside class="pub-notice" aria-label="Copyright notice"><div class="pn-head"><span class="pn-icon" aria-hidden="true">©</span>copyright notice</div><p>The documents available here are provided by their authors for timely, noncommercial dissemination of scholarly work. All copyrights remain with their respective holders. Users must comply with applicable copyright restrictions, and redistribution or reposting requires explicit permission from the copyright holder.</p></aside>` },

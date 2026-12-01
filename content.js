@@ -23,6 +23,7 @@ window.SITE = {
     group: "https://se-uhd.de/people/",
     email: "mailto:s.mohsenimofidi@uni-heidelberg.de",
     scholar: "https://scholar.google.com/citations?user=Ze83xwwAAAAJ",
+    dblp: "https://dblp.org/pid/405/4697.html",
     orcid: "https://orcid.org/0009-0009-1620-2735",
   },
 
