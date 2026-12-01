@@ -62,6 +62,10 @@ Citations (Google Scholar, as of 30 Nov 2026): 234, h-index 6, i10-index 6.
 
 - Seyedmoein Mohsenimofidi, Akshy Sripad Raghavendra Prasad, Aida Zahid, Usman Rafiq, Xiaofeng Wang, Mohammad Idris Attal. **Classifying User Intent for Effective Prompt Engineering: A Case of a Chatbot for Startup Teams**. Generative AI for Effective Software Development (Springer), 2024. https://doi.org/10.1007/978-3-031-55642-5_15
 
+### Preprints
+
+- Sebastian Baltes, Seyedmoein Mohsenimofidi, Levi Böhme, Vahram Nersesyan, Muhammad Auwal Abubakar, Jai Lal Lulla, Matthias Galster, Christoph Treude. **AgentTorrent: A Dataset of Context and Harness Engineering Artifacts on GitHub**. arXiv preprint, 2026. https://doi.org/10.48550/arxiv.2611.15436 (preprint: https://arxiv.org/abs/2611.15436), data: https://doi.org/10.5281/zenodo.24058026, pipeline: https://doi.org/10.5281/zenodo.24058028, website: https://se-uhd.de/agenttorrent/
+
 ## Teaching
 
 - Winter semester 2026/27, Heidelberg University: Seminar (Bachelor & Master) "Research Seminar: Agentic Software Engineering" – Course coordinator, supervisor, examiner.

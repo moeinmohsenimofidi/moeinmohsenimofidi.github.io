@@ -150,7 +150,15 @@ window.SITE = {
     },
   ],
 
-  preprints: [],
+  preprints: [
+    {
+      authors: "Sebastian Baltes, Seyedmoein Mohsenimofidi, Levi Böhme, Vahram Nersesyan, Muhammad Auwal Abubakar, Jai Lal Lulla, Matthias Galster, Christoph Treude",
+      title: "AgentTorrent: A Dataset of Context and Harness Engineering Artifacts on GitHub",
+      venue: "arXiv preprint", year: 2026,
+      doi: "10.48550/arxiv.2611.15436", arxiv: "2611.15436",
+      extra: [["data", "https://doi.org/10.5281/zenodo.24058026"], ["pipeline", "https://doi.org/10.5281/zenodo.24058028"], ["website", "https://se-uhd.de/agenttorrent/"]],
+    },
+  ],
 
   theses: {
     intro:
