@@ -114,7 +114,7 @@
   const layer = (f, cls, k = 0) => `<svg class="layer ${cls}" style="--k:${k}" viewBox="${VB}" aria-hidden="true"><g class="fig" transform="translate(0 ${f.dy})">${f.draw}</g></svg>`;
   box.insertAdjacentHTML("beforeend", `<div class="st-items">${FIGS.map((f, i) => {
     const { x, y } = pos(i);
-    return `<div class="item" style="--i:${i};left:${((x - BW / 2) / VW) * 100}%;top:${((y - BH + 73) / VH) * 100}%;width:${(BW / VW) * 100}%;height:${(BH / VH) * 100}%"
+    return `<div class="st-item" style="--i:${i};left:${((x - BW / 2) / VW) * 100}%;top:${((y - BH + 73) / VH) * 100}%;width:${(BW / VW) * 100}%;height:${(BH / VH) * 100}%"
       data-i="${i}" tabindex="0" role="button" aria-label="${f.label}, ${f.year}: ${f.what}">
       <div class="item-shadow"></div>
       <div class="item-3d">${Array.from({ length: DEPTH }, (_, k) => layer(f, "depth", DEPTH - k)).join("")}${layer(f, "face")}</div>
@@ -122,7 +122,7 @@
     </div>`;
   }).join("")}</div>`);
 
-  const steps = [...box.querySelectorAll(".item")], halos = [...svg.querySelectorAll(".halo")];
+  const steps = [...box.querySelectorAll(".st-item")], halos = [...svg.querySelectorAll(".halo")];
   const now = document.getElementById("stairs-now");
   let active = -1;
   const select = (i) => {
