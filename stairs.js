@@ -72,18 +72,11 @@
           ${name.endsWith(".json") ? `<text class="json" x="21" y="34" text-anchor="middle">{ }</text>` : code(6, 18, [28, 20, 26, 16], "c-ink")}
           <text class="doc-t" x="21" y="64" text-anchor="middle">${name}</text></g>
       </g>`).join("")}` },
-    // a team at one task board: notes move from to-do to done while the agents pass work between them
-    { label: "agent teams", year: "2026", dy: 7, what: "agents share one task board, hand work to each other and check each other's results", draw: `
-      <path class="thin" d="M-34 -150 L-48 -2 M34 -150 L48 -2"/>
-      <rect class="f" x="-54" y="-214" width="108" height="64" rx="4"/>
-      <line class="thin" x1="-18" y1="-206" x2="-18" y2="-156"/><line class="thin" x1="18" y1="-206" x2="18" y2="-156"/>
-      <circle class="gold" cx="-36" cy="-206" r="2.2"/><circle class="red" cx="0" cy="-206" r="2.2"/><circle class="ok" cx="36" cy="-206" r="2.2"/>
-      ${["n-gold", "n-red", "n-blue"].map((c, k) => `<g class="note" style="--n:${k}"><rect class="${c}" x="-46" y="${-197 + k * 13}" width="20" height="9" rx="1.5"/></g>`).join("")}
-      <path class="link" d="M-58 -78 Q-30 -104 0 -70 Q30 -104 58 -78"/>
-      <g transform="translate(-58 0)">${robot(0.6)}</g><g transform="translate(58 0)">${robot(0.6)}</g><g transform="translate(0 4)">${robot(0.48)}</g>
-      <circle class="pkt" style="--p:0" r="3.2"/><circle class="pkt back" style="--p:1" r="3.2"/>
-      <g class="say" style="--s:0"><rect class="bubble" x="-82" y="-114" width="24" height="15" rx="6"/><text class="say-t" x="-70" y="-103" text-anchor="middle">?</text></g>
-      <g class="say" style="--s:1"><rect class="bubble" x="58" y="-114" width="24" height="15" rx="6"/><text class="say-t ok-t" x="70" y="-103" text-anchor="middle">✓</text></g>` },
+    // two agents passing one task back and forth
+    { label: "agent teams", year: "2026", dy: 7, what: "agents hand work to each other and check each other's results", draw: `
+      <path class="link" d="M-36 -116 Q0 -150 36 -116"/>
+      <g transform="translate(-36 0)">${robot(0.72)}</g><g transform="translate(36 0)">${robot(0.72)}</g>
+      <g class="pass"><rect class="f" x="-9" y="-140" width="18" height="22" rx="2"/><rect class="c-red" x="-5" y="-134" width="10" height="2.5" rx="1"/><rect class="c-ink" x="-5" y="-129" width="8" height="2.5" rx="1"/></g>` },
   ];
 
   const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46, VW = 1240, VH = 560;
