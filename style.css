@@ -66,9 +66,25 @@ body.past-stage .bg { opacity: .22; }
 .stairs .fig .bubble.you { fill: var(--accent-soft); }
 .stairs .fig .tab-key text { fill: var(--text); stroke: none; font: 600 11px Inter, sans-serif; }
 .stairs .fig .doc-t { fill: var(--accent); stroke: none; font: 600 8.5px var(--mono); }
-.stairs .fig .link, .stairs .fig .read { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 5; }
+.stairs .fig .link { stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 5; }
 .stairs .fig .dots circle { fill: var(--muted); stroke: none; }
-.stairs .fig .flame { fill: var(--accent-3); stroke: var(--accent); stroke-width: 1.2; }
+.stairs .fig .b-red { fill: var(--accent); stroke: none; }
+.stairs .fig .b-gold { fill: var(--accent-3); stroke: none; }
+.stairs .fig .b-blue { fill: var(--accent-2); stroke: none; }
+.stairs .fig .b-ink { fill: var(--text); stroke: none; }
+.stairs .fig .json { fill: var(--text); stroke: none; font: 700 14px var(--mono); }
+.stairs .fig .beam { fill: #e8a33d; stroke: none; opacity: 0; }
+.stairs .fig .rd { opacity: 0; }
+.stairs .fig .ok { fill: #2e8b57; stroke: none; }
+.stairs .fig .n-gold { fill: #f3d58a; stroke: none; }
+.stairs .fig .n-red { fill: #f2a7b3; stroke: none; }
+.stairs .fig .n-blue { fill: #a9c7e8; stroke: none; }
+.stairs .fig .pkt { fill: var(--accent); stroke: #fff; stroke-width: 1.2; opacity: 0; }
+.stairs .fig .say-t { fill: var(--text); stroke: none; font: 700 10px Inter, sans-serif; }
+.stairs .fig .say-t.ok-t { fill: #2e8b57; }
+.stairs .fig .say { opacity: 0; }
+/* without motion: show the first context file and both speech bubbles */
+body:not(.anim) .stairs .fig .rd[style*="--d:0"], body:not(.anim) .stairs .fig .say { opacity: 1; }
 .stairs .halo { fill: url(#st-halo); opacity: 0; transition: opacity .5s ease; }
 .stairs .halo.on { opacity: 1; }
 /* 3D items: stacked copies of each drawing, turned with perspective */
@@ -312,24 +328,30 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 .anim .stairs .dots circle { fill: var(--muted); stroke: none; animation: blink 1s steps(1) infinite; }
 .anim .stairs .dots circle:nth-child(2) { animation-delay: .33s; }
 .anim .stairs .dots circle:nth-child(3) { animation-delay: .66s; }
-.anim .stairs .doc { animation: docbob 3s ease-in-out infinite; }
-@keyframes docbob { 50% { transform: translate(-3px, -4px) rotate(-3deg); } }
-.anim .stairs .read { animation: dash 1s linear infinite; }
+/* coding agent: each context file pops up, the agent's glance lights it, then it slides into the agent */
+.anim .stairs .rd { animation: rd 5.6s ease-in-out infinite; animation-delay: calc(var(--d) * 1.4s); transform-box: fill-box; transform-origin: center; }
+@keyframes rd { 0% { opacity: 0; transform: scale(.6) translateY(8px); } 4% { opacity: 1; transform: none; } 17% { opacity: 1; transform: none; } 24% { opacity: 0; transform: translate(-46px, 26px) scale(.25); } 100% { opacity: 0; transform: translate(-46px, 26px) scale(.25); } }
+.anim .stairs .rd .beam { animation: beam 5.6s ease-in-out infinite; animation-delay: calc(var(--d) * 1.4s); }
+@keyframes beam { 0%, 5% { opacity: 0; } 9%, 15% { opacity: .35; } 19%, 100% { opacity: 0; } }
+/* agent teams: notes move across the board, work passes between the agents, they ask and confirm */
+.anim .stairs .note { animation: note 6s ease-in-out infinite; animation-delay: calc(var(--n) * 2s); }
+@keyframes note { 0%, 22% { transform: none; opacity: 1; } 30%, 55% { transform: translateX(36px); } 63%, 90% { transform: translateX(72px); opacity: 1; } 97% { transform: translateX(72px); opacity: 0; } 100% { transform: none; opacity: 0; } }
+.anim .stairs .pkt { animation: pkt 3s ease-in-out infinite; animation-delay: calc(var(--p) * 1.5s); }
+.anim .stairs .pkt.back { animation-direction: reverse; }
+@keyframes pkt { 0% { opacity: 0; transform: translate(-58px, -80px); } 10% { opacity: 1; } 50% { transform: translate(0, -74px); } 90% { opacity: 1; } 100% { opacity: 0; transform: translate(58px, -80px); } }
+.anim .stairs .say { animation: say 4s ease-in-out infinite; animation-delay: calc(var(--s) * 2s); }
+@keyframes say { 0%, 8% { opacity: 0; transform: translateY(4px); } 14%, 42% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; } }
 .anim .stairs .antenna { animation: ping 1.6s ease-in-out infinite; }
 @keyframes ping { 50% { fill: #e8a33d; } }
 @keyframes fade-in { from { opacity: 0; } }
 .anim .stairs .cursor { animation: blink 1s steps(1) infinite; }
 .anim .stairs .ghost { animation: ghost 2.4s ease-in-out infinite; }
 .anim .stairs .eye { animation: look 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-.anim .stairs .fly { animation: hover 3.2s ease-in-out infinite; }
-.anim .stairs .flame { animation: flicker .25s steps(2) infinite; transform-box: fill-box; transform-origin: top; }
 .anim .stairs .link { animation: dash 1.2s linear infinite; }
 .anim .stairs .spark { animation: twinkle 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes ghost { 50% { opacity: .35; } }
 @keyframes look { 0%, 44%, 52%, 100% { transform: none; } 48% { transform: scaleY(.1); } }
-@keyframes hover { 50% { transform: translateY(-8px); } }
-@keyframes flicker { 50% { transform: scaleY(.75); } }
 @keyframes dash { to { stroke-dashoffset: -16; } }
 @keyframes twinkle { 50% { transform: scale(.6) rotate(45deg); opacity: .6; } }
 body.paused .stairs *, body.paused .quote { animation-play-state: paused !important; }

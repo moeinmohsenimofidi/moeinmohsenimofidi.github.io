@@ -62,15 +62,28 @@
       <g class="msg" style="--m:1"><rect class="bubble you" x="-12" y="-88" width="58" height="30" rx="7"/>${code(-6, -82, [44, 30, 38], "c-red")}</g>
       <g class="dots"><circle cx="-40" cy="-62" r="2"/><circle cx="-33" cy="-62" r="2"/><circle cx="-26" cy="-62" r="2"/></g>
       <g transform="translate(56 -150)"><path class="red-f spark" d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3z"/></g>`) },
-    { label: "coding agent", year: "2025", dy: 10, what: "an agent reads AGENTS.md, edits the files and runs the tests itself", draw: `
-      ${robot(1)}
-      <g transform="translate(42 -132) rotate(8)"><g class="doc"><path class="f" d="M0 0 h30 l8 8 v36 h-38z"/>${code(6, 14, [22, 16, 24, 14], "c-ink")}<text class="doc-t" x="19" y="54" text-anchor="middle">AGENTS.md</text></g></g>
-      <path class="read" d="M40 -110 q-10 -2 -22 -8"/>` },
-    { label: "agent teams", year: "2026", dy: 7, what: "a lead agent splits the work among subagents and merges their results", draw: `
-      <path class="link" d="M-30 -100 Q-24 -150 -8 -176 M30 -100 Q24 -150 8 -176"/>
-      <g transform="translate(-30 0)">${robot(0.7)}</g><g transform="translate(30 0)">${robot(0.7)}</g>
-      <g class="fly"><g transform="translate(0 -128)">${robot(0.62)}
-        <path class="flame" d="M-9 -2 q4 16 4 22 q-4 -6 -8 0 q0 -10 4 -22z M9 -2 q4 16 4 22 q-4 -6 -8 0 q0 -10 4 -22z"/></g></g>` },
+    // the context files agents read, popping up one at a time; the agent glances at each and takes it in
+    { label: "coding agent", year: "2025", dy: 10, what: "an agent reads AGENTS.md, CLAUDE.md, skills and settings, then edits the files and runs the tests", draw: `
+      <g transform="translate(-20 0) scale(.95)">${robot(1)}</g>
+      ${[["AGENTS.md", "b-red"], ["CLAUDE.md", "b-gold"], ["SKILL.md", "b-blue"], ["settings.json", "b-ink"]].map(([name, band], d) => `
+      <g class="rd" style="--d:${d}">
+        <path class="beam" d="M-9 -114 L28 -154 L28 -100 Z"/>
+        <g transform="translate(30 -158)"><path class="f" d="M0 0 h34 l8 8 v44 h-42z"/><rect class="${band}" x="5" y="6" width="22" height="6" rx="1.5"/>
+          ${name.endsWith(".json") ? `<text class="json" x="21" y="34" text-anchor="middle">{ }</text>` : code(6, 18, [28, 20, 26, 16], "c-ink")}
+          <text class="doc-t" x="21" y="64" text-anchor="middle">${name}</text></g>
+      </g>`).join("")}` },
+    // a team at one task board: notes move from to-do to done while the agents pass work between them
+    { label: "agent teams", year: "2026", dy: 7, what: "agents share one task board, hand work to each other and check each other's results", draw: `
+      <path class="thin" d="M-34 -150 L-48 -2 M34 -150 L48 -2"/>
+      <rect class="f" x="-54" y="-214" width="108" height="64" rx="4"/>
+      <line class="thin" x1="-18" y1="-206" x2="-18" y2="-156"/><line class="thin" x1="18" y1="-206" x2="18" y2="-156"/>
+      <circle class="gold" cx="-36" cy="-206" r="2.2"/><circle class="red" cx="0" cy="-206" r="2.2"/><circle class="ok" cx="36" cy="-206" r="2.2"/>
+      ${["n-gold", "n-red", "n-blue"].map((c, k) => `<g class="note" style="--n:${k}"><rect class="${c}" x="-46" y="${-197 + k * 13}" width="20" height="9" rx="1.5"/></g>`).join("")}
+      <path class="link" d="M-58 -78 Q-30 -104 0 -70 Q30 -104 58 -78"/>
+      <g transform="translate(-58 0)">${robot(0.6)}</g><g transform="translate(58 0)">${robot(0.6)}</g><g transform="translate(0 4)">${robot(0.48)}</g>
+      <circle class="pkt" style="--p:0" r="3.2"/><circle class="pkt back" style="--p:1" r="3.2"/>
+      <g class="say" style="--s:0"><rect class="bubble" x="-82" y="-114" width="24" height="15" rx="6"/><text class="say-t" x="-70" y="-103" text-anchor="middle">?</text></g>
+      <g class="say" style="--s:1"><rect class="bubble" x="58" y="-114" width="24" height="15" rx="6"/><text class="say-t ok-t" x="70" y="-103" text-anchor="middle">✓</text></g>` },
   ];
 
   const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46, VW = 1240, VH = 560;
