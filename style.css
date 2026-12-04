@@ -110,6 +110,31 @@ body:not(.anim) .stairs .fig .rd[style*="--d:0"] { opacity: 1; }
 .stairs .spark-run .head { fill: var(--accent); }
 .stairs .spark-run .trail { fill: #e8a33d; opacity: .9; }
 .stairs .spark-run { transition: opacity .4s; }
+/* ---------- comic-book look for the staircase ---------- */
+.stairs .fig * { stroke: #141210; stroke-width: 2.6; }
+.stairs .fig .thin, .stairs .fig .link, .stairs .fig .read { stroke-width: 1.8; }
+.stairs .fig .f { fill: url(#st-halftone); }
+.stairs .fig .scr { fill: #fffbea; }
+.stairs .fig .bubble { fill: #fff; stroke-width: 2.2; }
+.stairs .fig .bubble.you { fill: #ffd9df; }
+.stairs .fig .c-gold, .stairs .fig .gold, .stairs .fig .b-gold { fill: #f4b400; }
+.stairs .fig .c-red, .stairs .fig .red, .stairs .fig .red-f, .stairs .fig .b-red { fill: #e2203b; }
+.stairs .fig .b-blue { fill: #2f7fd1; }
+.stairs .fig .ghost { fill: #b9b2a4; }
+.st-item .face .fig { filter: url(#st-ink); }
+/* the stacked copies become a solid ink shadow, like a comic panel's drop shadow */
+.st-item .depth { --dc: #141210; }
+.st-item .layer.depth { transform: translateZ(calc(var(--k) * -2px)) translate(calc(var(--k) * .5px), calc(var(--k) * .5px)); }
+.st-item .item-cap b { font-family: Bangers, Impact, sans-serif; font-weight: 400; letter-spacing: .06em; font-size: clamp(9px, 1.45cqw, 17px); }
+.stairs .track { stroke: #141210; stroke-width: 2.4; stroke-dasharray: 1 9; stroke-linecap: round; opacity: .55; }
+.stairs .track-lit { stroke: #e2203b; stroke-width: 3; opacity: .9; }
+.stairs .spark-run .head { fill: #ffd23f; stroke: #141210; stroke-width: 1.6; }
+.stairs .spark-run .trail { fill: #ffb703; }
+/* the description becomes a comic caption box */
+.stairs-now { margin-top: 6px; padding: 6px 14px; background: #ffe680; border: 2.5px solid #141210; border-radius: 4px; box-shadow: 4px 4px 0 #141210; color: #141210; font-weight: 500; }
+.stairs-now:empty { visibility: hidden; }
+.stairs-now b { color: #c4122f; }
+
 .pause { position: absolute; right: 18px; bottom: 18px; font: 600 11px var(--display); letter-spacing: .08em; padding: 7px 14px; border-radius: 999px;
   border: 1px solid var(--border); background: rgba(255, 255, 255, .7); color: var(--ink-2); cursor: pointer; }
 .pause:hover { color: var(--text); border-color: var(--muted); }
