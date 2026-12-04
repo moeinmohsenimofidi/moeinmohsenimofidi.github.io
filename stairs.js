@@ -72,11 +72,15 @@
           ${name.endsWith(".json") ? `<text class="json" x="21" y="34" text-anchor="middle">{ }</text>` : code(6, 18, [28, 20, 26, 16], "c-ink")}
           <text class="doc-t" x="21" y="64" text-anchor="middle">${name}</text></g>
       </g>`).join("")}` },
-    // two agents passing one task back and forth
-    { label: "agent teams", year: "2026", dy: 7, what: "agents hand work to each other and check each other's results", draw: `
-      <path class="link" d="M-36 -116 Q0 -150 36 -116"/>
-      <g transform="translate(-36 0)">${robot(0.72)}</g><g transform="translate(36 0)">${robot(0.72)}</g>
-      <g class="pass"><rect class="f" x="-9" y="-140" width="18" height="22" rx="2"/><rect class="c-red" x="-5" y="-134" width="10" height="2.5" rx="1"/><rect class="c-ink" x="-5" y="-129" width="8" height="2.5" rx="1"/></g>` },
+    // four agents, each on its own task (code, tests, docs, review); a message hops from one to the next
+    { label: "agent teams", year: "2026", dy: 7, what: "several agents each take one task and pass their results on to the next", draw: `
+      <path class="link" d="M-66 -126 Q-44 -140 -22 -126 Q0 -140 22 -126 Q44 -140 66 -126"/>
+      ${[-66, -22, 22, 66].map((x) => `<g transform="translate(${x} 0)">${robot(0.52)}</g>`).join("")}
+      <g transform="translate(-66 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><text class="task-t" x="0" y="3.5" text-anchor="middle">&lt;/&gt;</text></g>
+      <g transform="translate(-22 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><path class="tick" d="M-5 0 l3.5 3.5 l6.5 -7"/></g>
+      <g transform="translate(22 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><rect class="c-ink" x="-5" y="-5" width="10" height="2" rx="1"/><rect class="c-ink" x="-5" y="-1" width="8" height="2" rx="1"/><rect class="c-ink" x="-5" y="3" width="9" height="2" rx="1"/></g>
+      <g transform="translate(66 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><circle class="thin" cx="-1.5" cy="-1.5" r="4"/><path class="thin" d="M1.5 1.5 l4 4"/></g>
+      <circle class="hop" r="3.5"/>` },
   ];
 
   const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46, VW = 1240, VH = 560;
