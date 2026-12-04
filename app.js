@@ -20,7 +20,7 @@
   $("name").textContent = S.name;
   $("role").textContent = S.role;
   $("group").innerHTML = `${ext(S.group.url, esc(S.group.name))}<br><span class="supervisor">Supervisor: ${esc(S.group.head)}</span>`;
-  $("avatar").src = "logos/photo.jpg";
+  $("avatar").src = "logos/photo.jpg?v=2";
   $("bio").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
   $("pf-btns").innerHTML = `<a class="pill" href="#theses"><span class="dot" aria-hidden="true"></span>THESES</a>` + ext(S.group.url, "SE@UHD").replace("<a ", '<a class="pill" ');
   $("avatar").alt = S.name;
