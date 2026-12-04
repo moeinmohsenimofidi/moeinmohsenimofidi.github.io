@@ -99,6 +99,10 @@
     <defs>
       <radialGradient id="st-halo"><stop offset="0" stop-color="#e8a33d" stop-opacity=".3"/><stop offset=".6" stop-color="#c4122f" stop-opacity=".06"/><stop offset="1" stop-color="#c4122f" stop-opacity="0"/></radialGradient>
       <pattern id="st-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.1" fill="#d9cfbb"/></pattern>
+      <!-- natural look: a faint wobble so lines look drawn by hand, and a soft paper-grain wash for filled shapes -->
+      <filter id="st-hand" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter>
+      <linearGradient id="st-wash" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+      <linearGradient id="st-screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef4f6"/><stop offset="1" stop-color="#dfe9ec"/></linearGradient>
       <radialGradient id="st-fade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="st-mask"><rect x="-200" y="-100" width="1640" height="760" fill="url(#st-fade)"/></mask>
       <filter id="st-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>

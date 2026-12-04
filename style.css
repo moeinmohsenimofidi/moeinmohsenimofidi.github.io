@@ -110,6 +110,30 @@ body:not(.anim) .stairs .fig .rd[style*="--d:0"] { opacity: 1; }
 .stairs .spark-run .head { fill: var(--accent); }
 .stairs .spark-run .trail { fill: #e8a33d; opacity: .9; }
 .stairs .spark-run { transition: opacity .4s; }
+/* ---------- natural look for the staircase: pencil-brown lines, watercolour tints, soft shadows ---------- */
+.stairs .fig * { stroke: #4a3f33; stroke-width: 1.7; }
+.stairs .fig .thin, .stairs .fig .link, .stairs .fig .read { stroke-width: 1.2; }
+.stairs .fig .f { fill: url(#st-wash); }
+.stairs .fig .scr { fill: url(#st-screen); stroke-width: 1.2; }
+.stairs .fig .crt { fill: #2f3a36; }
+.stairs .fig .keys rect, .stairs .fig .holes rect, .stairs .fig .c-ink, .stairs .fig .eye, .stairs .fig .panel { fill: #4a3f33; }
+.stairs .fig .c-red, .stairs .fig .red, .stairs .fig .red-f, .stairs .fig .b-red { fill: #c0574f; }
+.stairs .fig .c-gold, .stairs .fig .gold, .stairs .fig .b-gold { fill: #d9a441; }
+.stairs .fig .b-blue { fill: #5b8fb0; }
+.stairs .fig .bubble.you { fill: #f6e4df; }
+.stairs .fig .link, .stairs .fig .read { stroke: #c0574f; }
+.st-item .face .fig { filter: url(#st-hand); }
+/* the stacked copies become a soft, light shadow instead of a hard edge */
+.st-item .depth { --dc: rgba(120, 95, 60, calc(.10 - var(--k) * .01)); }
+.st-item .layer.depth { transform: translateZ(calc(var(--k) * -1.6px)) translate(calc(var(--k) * .9px), calc(var(--k) * .7px)); }
+.st-item .item-cap b { font: italic 400 clamp(8px, 1.3cqw, 15px) Georgia, "Times New Roman", serif; color: #3b3127; }
+.st-item.on .item-cap b { color: #a23b33; }
+.st-item .item-cap span { color: #8a7d6b; }
+.stairs .track { stroke: #b9ab92; stroke-width: 1.4; stroke-dasharray: 1 6; stroke-linecap: round; }
+.stairs .track-lit { stroke: #c0574f; stroke-width: 1.8; opacity: .75; }
+.stairs .spark-run .head { fill: #c0574f; }
+.stairs .spark-run .trail { fill: #e2b46a; opacity: .7; }
+
 .pause { position: absolute; right: 18px; bottom: 18px; font: 600 11px var(--display); letter-spacing: .08em; padding: 7px 14px; border-radius: 999px;
   border: 1px solid var(--border); background: rgba(255, 255, 255, .7); color: var(--ink-2); cursor: pointer; }
 .pause:hover { color: var(--text); border-color: var(--muted); }
