@@ -72,17 +72,16 @@
           ${name.endsWith(".json") ? `<text class="json" x="21" y="34" text-anchor="middle">{ }</text>` : code(6, 18, [28, 20, 26, 16], "c-ink")}
           <text class="doc-t" x="21" y="64" text-anchor="middle">${name}</text></g>
       </g>`).join("")}` },
-    // a team of three agents inside one frame, each on its own task (code, tests, review);
-    // a message passes from agent to agent along the dashed line
-    { label: "agent teams", year: "2026", dy: 7, what: "a team of agents, each on its own task, passing results to each other", draw: `
-      <rect class="team" x="-104" y="-166" width="208" height="172" rx="16"/>
-      <g transform="translate(-104 -166)"><rect class="team-tag" x="10" y="-8" width="62" height="16" rx="8"/><text class="team-t" x="41" y="3.5" text-anchor="middle">agent team</text></g>
-      <path class="link" d="M-62 -128 Q-31 -142 0 -128 Q31 -142 62 -128"/>
-      ${[-62, 0, 62].map((x) => `<g transform="translate(${x} 0)">${robot(0.6)}</g>`).join("")}
-      <g transform="translate(-62 -112)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><text class="task-t" x="0" y="3.5" text-anchor="middle">&lt;/&gt;</text></g>
-      <g transform="translate(0 -112)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><path class="tick" d="M-5 0 l3.5 3.5 l6.5 -7"/></g>
-      <g transform="translate(62 -112)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><circle class="thin" cx="-1.5" cy="-1.5" r="4"/><path class="thin" d="M1.5 1.5 l4 4"/></g>
-      <circle class="hop" r="4"/>` },
+    // a team of three agents, one further back, each on its own task; a task card travels between them
+    // and each agent nods when the card reaches it
+    { label: "agent teams", year: "2026", dy: 7, what: "a team of agents, each on its own task, passing the work between them", draw: `
+      <g transform="translate(8 -46)"><g class="bot far" style="--b:1">${robot(0.5)}
+        <g transform="translate(0 -98)"><rect class="f" x="-11" y="-11" width="22" height="22" rx="5"/><path class="tick" d="M-5.5 0 l4 4 l7 -7.5"/></g></g></g>
+      <g transform="translate(-56 0)"><g class="bot" style="--b:0">${robot(0.64)}
+        <g transform="translate(0 -122)"><rect class="f" x="-11" y="-11" width="22" height="22" rx="5"/><text class="task-t" x="0" y="3.5" text-anchor="middle">&lt;/&gt;</text></g></g></g>
+      <g transform="translate(62 0)"><g class="bot" style="--b:2">${robot(0.64)}
+        <g transform="translate(0 -122)"><rect class="f" x="-11" y="-11" width="22" height="22" rx="5"/><circle class="thin" cx="-1.5" cy="-1.5" r="4.5"/><path class="thin" d="M2 2 l4.5 4.5"/></g></g></g>
+      <g class="card"><rect class="f" x="-9" y="-11" width="18" height="22" rx="2.5"/><rect class="c-red" x="-5" y="-6" width="10" height="2.4" rx="1"/><rect class="c-ink" x="-5" y="-1.5" width="8" height="2.4" rx="1"/><rect class="c-ink" x="-5" y="3" width="9" height="2.4" rx="1"/></g>` },
   ];
 
   const STEP_X = 163, X0 = 100, Y0 = 478, RISE = 46, VW = 1240, VH = 560, LAST_GAP = 58;

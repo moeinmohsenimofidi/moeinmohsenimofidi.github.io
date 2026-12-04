@@ -89,7 +89,7 @@ body:not(.anim) .stairs .fig .rd[style*="--d:0"] { opacity: 1; }
 .st-item .layer { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; transform: translateZ(calc(var(--k) * -2.4px)); }
 .st-item .depth .fig * { fill: var(--dc) !important; stroke: var(--dc) !important; }
 /* outlines stay hollow in the depth copies too */
-.st-item .depth .fig .team, .st-item .depth .fig .link, .st-item .depth .fig .thin, .st-item .depth .fig .tick { fill: none !important; }
+.st-item .depth .fig .link, .st-item .depth .fig .thin, .st-item .depth .fig .tick { fill: none !important; }
 .st-item .depth { --dc: color-mix(in srgb, #d6c39c, #9c8358 calc(var(--k) * 12%)); }
 .st-item.on, .st-item.hot { --lz: 40px; --ly: -10px; }
 .st-item.on:not(.hot) .item-3d { animation: turn 3.6s ease-in-out infinite; }
@@ -327,16 +327,20 @@ h1 { margin: 0; font: 700 40px/1.1 var(--serif); letter-spacing: -.01em; }
 @keyframes rd { 0% { opacity: 0; transform: scale(.6) translateY(8px); } 4% { opacity: 1; transform: none; } 17% { opacity: 1; transform: none; } 24% { opacity: 0; transform: translate(-46px, 26px) scale(.25); } 100% { opacity: 0; transform: translate(-46px, 26px) scale(.25); } }
 .anim .stairs .rd .beam { animation: beam 5.6s ease-in-out infinite; animation-delay: calc(var(--d) * 1.4s); }
 @keyframes beam { 0%, 5% { opacity: 0; } 9%, 15% { opacity: .35; } 19%, 100% { opacity: 0; } }
-/* agent teams: three agents in one labelled frame; a message passes between them */
-.stairs .fig .team { fill: rgba(196, 18, 47, .04); stroke: var(--accent); stroke-width: 1.6; stroke-dasharray: 6 5; }
-.stairs .fig .team-tag { fill: var(--accent); stroke: none; }
-.stairs .fig .team-t { fill: #fff; stroke: none; font: 700 8px var(--mono); }
-.stairs .fig .hop { fill: var(--accent); stroke: #fff; stroke-width: 1.4; transform: translate(-62px, -128px); }
-.stairs .fig .task-t { fill: var(--text); stroke: none; font: 700 7.5px var(--mono); }
-.stairs .fig .tick { stroke: #2e8b57; stroke-width: 2; }
-.anim .stairs .hop { animation: team-hop 4.4s ease-in-out infinite alternate; }
-@keyframes team-hop { 0%, 12% { transform: translate(-62px, -128px); } 30% { transform: translate(-31px, -135px); } 45%, 55% { transform: translate(0, -128px); } 70% { transform: translate(31px, -135px); } 88%, 100% { transform: translate(62px, -128px); } }
-.anim .stairs .team { animation: dash 1.6s linear infinite; }
+/* agent teams: three agents at different depths; a task card moves from agent to agent, each nods when it arrives */
+.stairs .fig .far { opacity: .8; }
+.stairs .fig .task-t { fill: var(--text); stroke: none; font: 700 8px var(--mono); }
+.stairs .fig .tick { stroke: #2e8b57; stroke-width: 2.2; }
+.stairs .fig .card { transform: translate(-56px, -48px); }
+.anim .stairs .card { animation: card-move 6s cubic-bezier(.55, 0, .45, 1) infinite; }
+@keyframes card-move {
+  0%, 12% { transform: translate(-56px, -48px); }
+  33%, 45% { transform: translate(8px, -86px) scale(.85); }
+  66%, 78% { transform: translate(62px, -48px); }
+  90% { transform: translate(4px, -18px) scale(1.05); }
+  100% { transform: translate(-56px, -48px); } }
+.anim .stairs .bot { animation: nod 6s ease-in-out infinite; animation-delay: calc(var(--b) * 2s - .2s); }
+@keyframes nod { 0%, 10%, 100% { transform: none; } 4% { transform: translateY(-5px); } }
 .anim .stairs .antenna { animation: ping 1.6s ease-in-out infinite; }
 @keyframes ping { 50% { fill: #e8a33d; } }
 @keyframes fade-in { from { opacity: 0; } }
