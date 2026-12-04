@@ -30,6 +30,14 @@
       <path d="M-12 -50 v34 M12 -50 v34"/><path class="f" d="M-20 -16 h14 v6 h-14z M6 -16 h14 v6 h-14z"/>
     </g>`;
 
+  // agent teams: the four agents' positions (top, right, bottom, left) and the task each works on
+  const TEAM = [
+    [0, -176, `<text class="task-t" x="0" y="3.5" text-anchor="middle">&lt;/&gt;</text>`],
+    [66, -100, `<path class="tick" d="M-6 0 l4 4 l8 -8"/>`],
+    [0, -24, `<rect class="c-ink" x="-6" y="-6" width="12" height="2.2" rx="1"/><rect class="c-ink" x="-6" y="-1" width="9" height="2.2" rx="1"/><rect class="c-ink" x="-6" y="4" width="11" height="2.2" rx="1"/>`],
+    [-66, -100, `<circle class="thin" cx="-1.5" cy="-1.5" r="4.5"/><path class="thin" d="M2 2 l4.5 4.5"/>`],
+  ];
+
   const FIGS = [
     { label: "punch cards", year: "1950s", dy: 8, what: "programs punched into cards and run in batches, one card per line", draw: `
       <path class="f" d="M-40 -118 h64 l12 12 v76 h-76z" transform="translate(10 -6) rotate(6)"/>
@@ -72,19 +80,22 @@
           ${name.endsWith(".json") ? `<text class="json" x="21" y="34" text-anchor="middle">{ }</text>` : code(6, 18, [28, 20, 26, 16], "c-ink")}
           <text class="doc-t" x="21" y="64" text-anchor="middle">${name}</text></g>
       </g>`).join("")}` },
-    // four agents, each on its own task (code, tests, docs, review); a message hops from one to the next
-    { label: "agent teams", year: "2026", dy: 7, what: "several agents each take one task and pass their results on to the next", draw: `
-      <path class="link" d="M-66 -126 Q-44 -140 -22 -126 Q0 -140 22 -126 Q44 -140 66 -126"/>
-      ${[-66, -22, 22, 66].map((x) => `<g transform="translate(${x} 0)">${robot(0.52)}</g>`).join("")}
-      <g transform="translate(-66 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><text class="task-t" x="0" y="3.5" text-anchor="middle">&lt;/&gt;</text></g>
-      <g transform="translate(-22 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><path class="tick" d="M-5 0 l3.5 3.5 l6.5 -7"/></g>
-      <g transform="translate(22 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><rect class="c-ink" x="-5" y="-5" width="10" height="2" rx="1"/><rect class="c-ink" x="-5" y="-1" width="8" height="2" rx="1"/><rect class="c-ink" x="-5" y="3" width="9" height="2" rx="1"/></g>
-      <g transform="translate(66 -104)"><rect class="f" x="-10" y="-10" width="20" height="20" rx="4"/><circle class="thin" cx="-1.5" cy="-1.5" r="4"/><path class="thin" d="M1.5 1.5 l4 4"/></g>
-      <circle class="hop" r="3.5"/>` },
+    // a team without bodies: four agents (hexagons), each on its own task, around the shared repository.
+    // A message goes round the ring from agent to agent; each one also pushes to the repository.
+    { label: "agent teams", year: "2026", dy: 7, what: "several agents each take one task, pass results to each other and share one repository", draw: `
+      <path class="ring" d="M0 -176 L66 -100 L0 -24 L-66 -100 Z"/>
+      ${TEAM.map(([x, y]) => `<path class="spoke" d="M0 -100 L${x} ${y}"/>`).join("")}
+      <g transform="translate(0 -100)"><g class="hub"><circle class="hub-ring" r="22"/><rect class="f" x="-15" y="-15" width="30" height="30" rx="7"/>
+        <circle class="c-ink" cx="-5" cy="-6" r="2.6"/><circle class="c-ink" cx="-5" cy="7" r="2.6"/><circle class="c-red" cx="6" cy="-1" r="2.6"/>
+        <path class="thin" d="M-5 -3.5 V4.5 M-5 2 Q-5 -1 3.5 -1"/></g></g>
+      ${TEAM.map(([x, y, icon], k) => `<g transform="translate(${x} ${y})"><g class="agent" style="--a:${k}">
+        <path class="f hex" d="M0 -19 L16.5 -9.5 V9.5 L0 19 L-16.5 9.5 V-9.5 Z"/>${icon}</g></g>`).join("")}
+      <circle class="hop" r="4"/>` },
   ];
 
-  const STEP_X = 170, X0 = 110, Y0 = 478, RISE = 46, VW = 1240, VH = 560;
-  const pos = (i) => ({ x: X0 + i * STEP_X, y: Y0 - i * RISE });
+  const STEP_X = 163, X0 = 100, Y0 = 478, RISE = 46, VW = 1240, VH = 560, LAST_GAP = 58;
+  // the last step (agent teams) stands a little further away, to give its animation room
+  const pos = (i) => ({ x: X0 + i * STEP_X + (i === FIGS.length - 1 ? LAST_GAP : 0), y: Y0 - i * RISE });
 
   // the dotted path the spark climbs: just under each item, curving up to the next one
   const P = FIGS.map((_, i) => pos(i));
