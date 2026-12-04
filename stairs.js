@@ -99,9 +99,6 @@
     <defs>
       <radialGradient id="st-halo"><stop offset="0" stop-color="#e8a33d" stop-opacity=".3"/><stop offset=".6" stop-color="#c4122f" stop-opacity=".06"/><stop offset="1" stop-color="#c4122f" stop-opacity="0"/></radialGradient>
       <pattern id="st-dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.1" fill="#d9cfbb"/></pattern>
-      <!-- comic look: halftone dots for filled shapes, and a slight wobble so lines look inked by hand -->
-      <pattern id="st-halftone" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fffdf6"/><circle cx="2.5" cy="2.5" r="1" fill="#e9dcc0"/></pattern>
-      <filter id="st-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter>
       <radialGradient id="st-fade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
       <mask id="st-mask"><rect x="-200" y="-100" width="1640" height="760" fill="url(#st-fade)"/></mask>
       <filter id="st-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
