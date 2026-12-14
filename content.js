@@ -37,10 +37,10 @@ window.SITE = {
 
   // Copied by hand from Google Scholar (it has no public API). Update these numbers when you want the chart to change.
   citations: {
-    asOf: "7 Dec 2026", // shown only in llms.txt
-    total: 252, hIndex: 7, i10: 6,
-    byYear: { 2025: 5, 2026: 244 },
-    byMonth: { "2025-01": 1, "2025-07": 1, "2025-11": 2, "2025-12": 1, "2026-01": 23, "2026-02": 4, "2026-03": 4, "2026-04": 5, "2026-05": 7, "2026-06": 17, "2026-07": 26, "2026-08": 13, "2026-09": 26, "2026-10": 53, "2026-11": 43, "2026-12": 3 }, // OpenAlex, citing papers per publication month
+    asOf: "14 Dec 2026", // shown only in llms.txt
+    total: 255, hIndex: 6, i10: 6,
+    byYear: { 2025: 5, 2026: 248 },
+    byMonth: { "2025-01": 1, "2025-07": 1, "2025-11": 2, "2025-12": 1, "2026-01": 23, "2026-02": 4, "2026-03": 4, "2026-04": 5, "2026-05": 7, "2026-06": 17, "2026-07": 26, "2026-08": 14, "2026-09": 26, "2026-10": 53, "2026-11": 43, "2026-12": 7 }, // OpenAlex, citing papers per publication month
   },
 
   about: [
