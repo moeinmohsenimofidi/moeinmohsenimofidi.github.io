@@ -155,9 +155,15 @@
   // to finish loading. At 100% the intro fades out, is removed, and the site comes in (html.arise).
   const CLIMB = 4600, root = document.documentElement;
   const intro = document.getElementById("intro"), pctEl = document.getElementById("intro-pct");
-  const fileEl = document.getElementById("intro-file"), blocksEl = document.getElementById("intro-blocks"), bar = document.getElementById("intro-progress");
-  // the loading line reads the site's "context files", the way an agent loads them before it starts
-  const FILES = ["README.md", "AGENTS.md", "CLAUDE.md", ".claude/skills/", "settings.json", "publications.bib", "theses/OPEN_POSITIONS.md"];
+  const dial = document.getElementById("intro-dial"), ring = document.getElementById("dial-ring"), hint = document.getElementById("dial-hint");
+  // holding the dial (pointer, or Space/Enter on the keyboard) runs the climb three times faster
+  let boost = false;
+  const setBoost = (on) => { boost = on && !done; dial.classList.toggle("boost", boost); hint.textContent = boost ? "faster…" : "hold to speed up"; };
+  dial.addEventListener("pointerdown", (e) => { e.preventDefault(); dial.setPointerCapture?.(e.pointerId); setBoost(true); });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach((ev) => dial.addEventListener(ev, () => setBoost(false)));
+  dial.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); setBoost(true); } });
+  dial.addEventListener("keyup", () => setBoost(false));
+  dial.addEventListener("blur", () => setBoost(false));
   let loaded = document.readyState === "complete", done = false, raf = 0;
   let hover = -1; // the item under the pointer, if any
   addEventListener("load", () => { loaded = true; });
@@ -176,20 +182,20 @@
   };
   document.getElementById("intro-skip").addEventListener("click", finish);
   intro.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
-  const t0 = performance.now();
+  let p = 0, last = performance.now();
   const frame = (t) => {
-    const p = Math.max(0, Math.min(1, (t - t0) / CLIMB)); // the first frame can be stamped slightly before t0
+    const dt = Math.max(0, t - last); // the first frame can be stamped slightly before the start
+    last = t;
+    p = Math.min(1, p + (dt / CLIMB) * (boost ? 3 : 1));
     const s = len * p, pt = track.getPointAtLength(s);
     run.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
     track.style.strokeDashoffset = String(len - s);
     if (hover < 0) select(stops.reduce((k, st, i) => (s >= st - 60 ? i : k), 0));
     const pct = p < 1 || loaded ? Math.round(p * 100) : 99;
     pctEl.textContent = pct;
-    const full = Math.round(pct / 10);
-    blocksEl.textContent = "▰".repeat(full) + "▱".repeat(10 - full);
-    fileEl.textContent = pct === 100 ? "context loaded ✓" : `reading ${FILES[Math.min(FILES.length - 1, Math.floor((pct / 100) * FILES.length))]}`;
-    bar.setAttribute("aria-valuenow", pct);
-    if (pct === 100) setTimeout(finish, 450);
+    ring.style.strokeDashoffset = String(100 - pct);
+    dial.setAttribute("aria-valuenow", pct);
+    if (pct === 100) { setBoost(false); dial.classList.add("full"); hint.textContent = "ready"; setTimeout(finish, 450); }
     else raf = requestAnimationFrame(frame);
   };
   track.style.strokeDasharray = String(len);

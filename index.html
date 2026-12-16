@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=109">
+  <link rel="stylesheet" href="style.css?v=111">
   <script>
     // Play the intro only on the first page of a visit, not for links to a section, and not with reduced motion.
     (function () {
@@ -45,10 +45,12 @@
       <footer>Edsger W. Dijkstra, <cite>The Humble Programmer</cite>, ACM Turing Award Lecture, 1972</footer>
     </blockquote>
     <div class="intro-foot">
-      <div class="intro-load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progress">
-        <span class="il-line"><span class="il-prompt">›</span> <span id="intro-file">reading README.md</span></span>
-        <span class="il-bar"><span id="intro-blocks" aria-hidden="true"></span> <span id="intro-pct">0</span>%</span>
-      </div>
+      <!-- loading dial: the ring fills to 100%; holding it down makes everything run three times faster -->
+      <button id="intro-dial" class="dial" type="button" role="progressbar" aria-label="Loading. Hold to speed up" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="dial-bg" cx="36" cy="36" r="31"/><circle id="dial-ring" class="dial-ring" cx="36" cy="36" r="31" pathLength="100"/></svg>
+        <span class="dial-pct"><span id="intro-pct">0</span><small>%</small></span>
+      </button>
+      <span id="dial-hint" class="dial-hint">hold to speed up</span>
       <button id="intro-skip" class="intro-skip" type="button">Skip</button>
     </div>
   </div>
@@ -99,12 +101,12 @@
     </div>
   </div>
 
-  <script src="content.js?v=109"></script>
-  <script src="bibtex.js?v=109"></script>
-  <script src="dblp-bibtex.js?v=109"></script>
-  <script src="stairs.js?v=109"></script>
-  <script src="app.js?v=109"></script>
-  <script src="bg.js?v=109"></script>
+  <script src="content.js?v=111"></script>
+  <script src="bibtex.js?v=111"></script>
+  <script src="dblp-bibtex.js?v=111"></script>
+  <script src="stairs.js?v=111"></script>
+  <script src="app.js?v=111"></script>
+  <script src="bg.js?v=111"></script>
   <script data-goatcounter="https://moeinmohsenimofidi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
