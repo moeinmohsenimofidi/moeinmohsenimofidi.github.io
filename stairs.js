@@ -155,7 +155,9 @@
   // to finish loading. At 100% the intro fades out, is removed, and the site comes in (html.arise).
   const CLIMB = 4600, root = document.documentElement;
   const intro = document.getElementById("intro"), pctEl = document.getElementById("intro-pct");
-  const fill = document.getElementById("intro-fill"), bar = document.getElementById("intro-progress");
+  const fileEl = document.getElementById("intro-file"), blocksEl = document.getElementById("intro-blocks"), bar = document.getElementById("intro-progress");
+  // the loading line reads the site's "context files", the way an agent loads them before it starts
+  const FILES = ["README.md", "AGENTS.md", "CLAUDE.md", ".claude/skills/", "settings.json", "publications.bib", "theses/OPEN_POSITIONS.md"];
   let loaded = document.readyState === "complete", done = false, raf = 0;
   let hover = -1; // the item under the pointer, if any
   addEventListener("load", () => { loaded = true; });
@@ -176,14 +178,16 @@
   intro.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
   const t0 = performance.now();
   const frame = (t) => {
-    const p = Math.min(1, (t - t0) / CLIMB);
+    const p = Math.max(0, Math.min(1, (t - t0) / CLIMB)); // the first frame can be stamped slightly before t0
     const s = len * p, pt = track.getPointAtLength(s);
     run.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
     track.style.strokeDashoffset = String(len - s);
     if (hover < 0) select(stops.reduce((k, st, i) => (s >= st - 60 ? i : k), 0));
     const pct = p < 1 || loaded ? Math.round(p * 100) : 99;
     pctEl.textContent = pct;
-    fill.style.transform = `scaleX(${pct / 100})`;
+    const full = Math.round(pct / 10);
+    blocksEl.textContent = "▰".repeat(full) + "▱".repeat(10 - full);
+    fileEl.textContent = pct === 100 ? "context loaded ✓" : `reading ${FILES[Math.min(FILES.length - 1, Math.floor((pct / 100) * FILES.length))]}`;
     bar.setAttribute("aria-valuenow", pct);
     if (pct === 100) setTimeout(finish, 450);
     else raf = requestAnimationFrame(frame);
