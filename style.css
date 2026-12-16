@@ -48,9 +48,9 @@ html.intro-out .intro { opacity: 0; transform: translateY(-4%) scale(1.04); filt
 .intro .quote p { font-size: clamp(15px, 1.7vw, 20px); }
 .intro-foot { position: absolute; left: 0; right: 0; bottom: 40px; display: flex; justify-content: center; pointer-events: none; }
 /* loading bins: one row of cells lighting up from left to right, the same cells as the citation chart */
-.intro-bins { display: grid; grid-template-columns: repeat(24, 10px); gap: 4px; height: 16px; }
+.intro-bins { display: grid; grid-template-columns: repeat(24, 10px); gap: 4px; height: 16px; filter: blur(.9px); opacity: .85; }
 .intro-bins i { border-radius: 2px; background: #efe6d4; }
-.intro-bins i.lit { background: var(--accent); animation: bin-on .35s ease-out both; }
+.intro-bins i.lit { background: var(--accent); box-shadow: 0 0 8px rgba(196, 18, 47, .45); animation: bin-on .35s ease-out both; }
 .anim .intro-bins { animation: fade-up .8s .3s cubic-bezier(.2, .8, .2, 1) both; }
 .anim .intro-head { animation: fade-up .9s .1s cubic-bezier(.2, .8, .2, 1) both; }
 /* ---------- the site comes in after the intro ---------- */
