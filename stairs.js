@@ -153,9 +153,11 @@
   });
   // The intro: the spark climbs once in CLIMB ms; the loading count follows it and waits for the page
   // to finish loading. At 100% the intro fades out, is removed, and the site comes in (html.arise).
-  const CLIMB = 4600, root = document.documentElement;
-  const intro = document.getElementById("intro"), pctEl = document.getElementById("intro-pct");
-  const count = document.getElementById("intro-count");
+  const CLIMB = 5000, root = document.documentElement;
+  const intro = document.getElementById("intro");
+  const bins = document.getElementById("intro-bins"), BINS = 24;
+  bins.innerHTML = Array.from({ length: BINS }, () => "<i></i>").join("");
+  const cells = [...bins.children];
   let loaded = document.readyState === "complete", done = false, raf = 0;
   let hover = -1; // the item under the pointer, if any
   addEventListener("load", () => { loaded = true; });
@@ -172,7 +174,6 @@
       window.scrollTo({ top: 0, behavior: "instant" });
     }, 850);
   };
-  document.getElementById("intro-skip").addEventListener("click", finish);
   intro.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
   let p = 0, last = performance.now();
   const frame = (t) => {
@@ -184,8 +185,9 @@
     track.style.strokeDashoffset = String(len - s);
     if (hover < 0) select(stops.reduce((k, st, i) => (s >= st - 60 ? i : k), 0));
     const pct = p < 1 || loaded ? Math.round(p * 100) : 99;
-    pctEl.textContent = pct;
-    count.setAttribute("aria-valuenow", pct);
+    const lit = Math.round((pct / 100) * BINS);
+    cells.forEach((c, k) => c.classList.toggle("lit", k < lit));
+    bins.setAttribute("aria-valuenow", pct);
     if (pct === 100) setTimeout(finish, 450);
     else raf = requestAnimationFrame(frame);
   };
