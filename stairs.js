@@ -151,18 +151,42 @@
     for (let s = 0; s <= len; s += 4) { const q = track.getPointAtLength(s); const d = Math.abs(q.x - p.x); if (d < bd) { bd = d; best = s; } }
     return best;
   });
-  const CLIMB = 7500, REST = 1800; // ms for the whole climb, pause at the top
-  let t0 = performance.now(), hover = -1, last = performance.now();
+  // The intro: the spark climbs once in CLIMB ms; the loading count follows it and waits for the page
+  // to finish loading. At 100% the intro fades out, is removed, and the site comes in (html.arise).
+  const CLIMB = 4600, root = document.documentElement;
+  const intro = document.getElementById("intro"), pctEl = document.getElementById("intro-pct");
+  const fill = document.getElementById("intro-fill"), bar = document.getElementById("intro-progress");
+  let loaded = document.readyState === "complete", done = false, raf = 0;
+  let hover = -1; // the item under the pointer, if any
+  addEventListener("load", () => { loaded = true; });
+  const finish = () => {
+    if (done) return;
+    done = true;
+    try { sessionStorage.setItem("introSeen", "1"); } catch (e) {}
+    root.classList.add("intro-out");
+    setTimeout(() => {
+      cancelAnimationFrame(raf);
+      intro.remove();
+      root.classList.remove("intro-on", "intro-out");
+      root.classList.add("arise");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }, 850);
+  };
+  document.getElementById("intro-skip").addEventListener("click", finish);
+  intro.addEventListener("keydown", (e) => { if (e.key === "Escape") finish(); });
+  const t0 = performance.now();
   const frame = (t) => {
-    if (document.body.classList.contains("paused") || hover >= 0) t0 += t - last; // hold the spark where it is
-    last = t;
-    const cyc = (t - t0) % (CLIMB + REST), p = Math.min(1, cyc / CLIMB);
+    const p = Math.min(1, (t - t0) / CLIMB);
     const s = len * p, pt = track.getPointAtLength(s);
     run.setAttribute("transform", `translate(${pt.x} ${pt.y})`);
-    run.style.opacity = cyc > CLIMB + REST - 500 ? 0 : 1;
     track.style.strokeDashoffset = String(len - s);
     if (hover < 0) select(stops.reduce((k, st, i) => (s >= st - 60 ? i : k), 0));
-    requestAnimationFrame(frame);
+    const pct = p < 1 || loaded ? Math.round(p * 100) : 99;
+    pctEl.textContent = pct;
+    fill.style.transform = `scaleX(${pct / 100})`;
+    bar.setAttribute("aria-valuenow", pct);
+    if (pct === 100) setTimeout(finish, 450);
+    else raf = requestAnimationFrame(frame);
   };
   track.style.strokeDasharray = String(len);
 
@@ -185,6 +209,6 @@
     st.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && !still) { e.preventDefault(); st.click(); } });
   });
 
-  if (still) { run.style.display = "none"; track.style.strokeDashoffset = "0"; select(FIGS.length - 1); }
-  else requestAnimationFrame(frame);
+  if (root.classList.contains("intro-on")) raf = requestAnimationFrame(frame);
+  else intro.remove(); // no intro on this visit
 })();

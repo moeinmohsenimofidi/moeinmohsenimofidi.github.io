@@ -238,14 +238,8 @@
     e.currentTarget.hidden = true;
   });
 
-  // ---------- Opening stage: the top bar appears once it is scrolled past; "Pause" stops the drawings ----------
-  new IntersectionObserver(([en]) => document.body.classList.toggle("past-stage", !en.isIntersecting), { threshold: 0.05 })
-    .observe($("stage"));
-  $("bg-pause").addEventListener("click", (e) => {
-    const paused = document.body.classList.toggle("paused");
-    e.currentTarget.setAttribute("aria-pressed", String(paused));
-    e.currentTarget.textContent = paused ? "Play" : "Pause";
-  });
+  // ---------- Top bar: visible once there is no intro in front of the page (stairs.js removes the intro) ----------
+  document.body.classList.add("past-stage");
 
   // ---------- Command palette (⌘K, Ctrl+K or /) ----------
   const allPubs = [...S.conference, ...S.journal, ...S.workshop, ...S.chapters, ...S.preprints];

@@ -10,13 +10,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=104">
+  <link rel="stylesheet" href="style.css?v=106">
+  <script>
+    // Play the intro only on the first page of a visit, not for links to a section, and not with reduced motion.
+    (function () {
+      var seen = false;
+      try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
+      var skip = seen || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches;
+      document.documentElement.classList.add(skip ? "no-intro" : "intro-on");
+      // after the intro the page starts at the top, so the browser should not restore an old scroll position
+      if (!skip && "scrollRestoration" in history) history.scrollRestoration = "manual";
+    })();
+  </script>
 </head>
 <body>
   <canvas id="bg" class="bg" aria-hidden="true"></canvas>
 
-  <!-- Full-screen opening: coding tools climbing a staircase, from punch cards to agent teams -->
-  <header id="stage" class="stage">
+  <!-- Intro: for about five seconds the staircase of coding tools plays with my name and a loading count,
+       then it fades away and the site comes in. Shown once per visit (see the script in <head>). -->
+  <div id="intro" class="intro" aria-label="Moein Mohsenimofidi, personal website">
+    <div class="intro-head">
+      <p class="intro-kicker">personal website of</p>
+      <p class="intro-name">Moein Mohsenimofidi</p>
+      <p class="intro-role">Doctoral researcher · Empirical software engineering · Heidelberg University</p>
+    </div>
     <figure class="stairs" aria-labelledby="stairs-cap">
       <svg id="stairs-svg" viewBox="0 0 1240 560" role="img" aria-labelledby="stairs-t"><title id="stairs-t">Seven steps rising from left to right, each with a coding tool on it: punch cards, a terminal, an IDE, autocomplete, a chat assistant, a coding agent, and a team of agents.</title></svg>
       <figcaption id="stairs-cap">
@@ -26,11 +43,14 @@
     </figure>
     <blockquote class="quote">
       <p>“…now we have gigantic computers, programming had become an equally gigantic problem.”</p>
-      <footer>Edsger W. Dijkstra, <a href="https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html" target="_blank" rel="noopener"><cite>The Humble Programmer</cite></a>, ACM Turing Award Lecture, 1972</footer>
+      <footer>Edsger W. Dijkstra, <cite>The Humble Programmer</cite>, ACM Turing Award Lecture, 1972</footer>
     </blockquote>
-    <button id="bg-pause" class="pause" type="button" aria-pressed="false">Pause</button>
-    <a class="scroll-cue" href="#profile">scroll <span aria-hidden="true">↓</span></a>
-  </header>
+    <div class="intro-foot">
+      <div class="intro-bar" aria-hidden="true"><span id="intro-fill"></span></div>
+      <span class="intro-pct" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="intro-progress"><span id="intro-pct">0</span>%</span>
+      <button id="intro-skip" class="intro-skip" type="button">Skip</button>
+    </div>
+  </div>
 
   <nav id="topnav" class="topnav" aria-label="Sections"><div class="topnav-in"><a class="brand" href="#profile">Moein Mohsenimofidi</a><span class="nav-links"></span></div></nav>
 
@@ -78,12 +98,12 @@
     </div>
   </div>
 
-  <script src="content.js?v=104"></script>
-  <script src="bibtex.js?v=104"></script>
-  <script src="dblp-bibtex.js?v=104"></script>
-  <script src="stairs.js?v=104"></script>
-  <script src="app.js?v=104"></script>
-  <script src="bg.js?v=104"></script>
+  <script src="content.js?v=106"></script>
+  <script src="bibtex.js?v=106"></script>
+  <script src="dblp-bibtex.js?v=106"></script>
+  <script src="stairs.js?v=106"></script>
+  <script src="app.js?v=106"></script>
+  <script src="bg.js?v=106"></script>
   <script data-goatcounter="https://moeinmohsenimofidi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>
