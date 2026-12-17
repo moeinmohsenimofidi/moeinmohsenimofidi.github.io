@@ -10,18 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
-  <link rel="stylesheet" href="style.css?v=115">
-  <script>
-    // Play the intro only on the first page of a visit, not for links to a section, and not with reduced motion.
-    (function () {
-      var seen = false;
-      try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) {}
-      var skip = seen || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches;
-      document.documentElement.classList.add(skip ? "no-intro" : "intro-on");
-      // after the intro the page starts at the top, so the browser should not restore an old scroll position
-      if (!skip && "scrollRestoration" in history) history.scrollRestoration = "manual";
-    })();
-  </script>
+  <link rel="stylesheet" href="style.css?v=116">
+  <script>document.documentElement.classList.add("no-intro")</script>
 </head>
 <body>
   <canvas id="bg" class="bg" aria-hidden="true"></canvas>
@@ -96,12 +86,13 @@
     </div>
   </div>
 
-  <script src="content.js?v=115"></script>
-  <script src="bibtex.js?v=115"></script>
-  <script src="dblp-bibtex.js?v=115"></script>
-  <script src="stairs.js?v=115"></script>
-  <script src="app.js?v=115"></script>
-  <script src="bg.js?v=115"></script>
+  <script src="content.js?v=116"></script>
+  <script src="bibtex.js?v=116"></script>
+  <script src="dblp-bibtex.js?v=116"></script>
+  <script src="stairs.js?v=116"></script>
+  <script src="app.js?v=116"></script>
+  <script src="bg.js?v=116"></script>
+  <script src="research.js?v=116"></script>
   <script data-goatcounter="https://moeinmohsenimofidi.goatcounter.com/count"
           async src="//gc.zgo.at/count.js"></script>
 </body>

@@ -154,6 +154,7 @@
   const BIB = { ...(window.BIBTEX || {}), ...DBLP };
   const T = S.theses;
   const sections = [
+    {id:"research",label:"Research",nav:"Research",html: '<div id="map"></div>'},
     { id: "news", label: "Recent News", nav: "News", html: S.news.length ? newsFeed() : `<p class="muted">No news yet, check back later.</p>` },
     { id: "publications", label: "Publications", nav: "Publications", side: `(${ext(S.links.scholar, "Google Scholar")}, ${ext(S.links.dblp, "dblp")})`, html:
       pubs("Conference papers", S.conference) + pubs("Journal articles", S.journal) +
@@ -168,7 +169,7 @@
         </div>
       </li>`).join("") + "</ul>" },
     { id: "experience", label: "Experience & Education", nav: "Experience", html: entries("Experience", S.experience) + entries("Education", S.education) },
-    { id: "theses", label: "Open Theses", nav: "Theses", html: `
+    { id: "theses", label: "For students", nav: "Students", html: `
       <div class="banner"><span class="pulse"></span><strong>Bachelor's and Master's theses</strong><span class="banner-sub">for students at Heidelberg University</span></div>
       <p>${esc(T.intro)}</p>
       <h3>Before you apply</h3>
